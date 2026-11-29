@@ -1,0 +1,254 @@
+{
+  "qa_products": [
+    {
+      "topic": "massager",
+      "product_id": 4899519,
+      "title": "ماساژور برقی مدل Mini Fascial Gun",
+      "category1": "ماساژور",
+      "category2": "ماساژور برقی",
+      "review_count": 43
+    },
+    {
+      "topic": "studio_headphones",
+      "product_id": 177621,
+      "title": "هدفون استودیویی 250 اهمی بیرداینامیک مدل DT 770 Pro",
+      "category1": "تجهیزات استودیویی",
+      "category2": "هدفون حرفه‌ای",
+      "review_count": 26
+    },
+    {
+      "topic": "sunscreen",
+      "product_id": 81128,
+      "title": "کرم ضد آفتاب فاقد چربی مای SPF30",
+      "category1": "مراقبت پوست",
+      "category2": "کرم ضد آفتاب",
+      "review_count": 201
+    },
+    {
+      "topic": "shaver",
+      "product_id": 529736,
+      "title": "ماشین اصلاح صورت مدل GM-6025",
+      "category1": "اصلاح موی صورت",
+      "category2": null,
+      "review_count": 200
+    },
+    {
+      "topic": "desk_lamp",
+      "product_id": 1141722,
+      "title": "چراغ مطالعه مدل XL-266C",
+      "category1": "چراغ مطالعه",
+      "category2": null,
+      "review_count": 200
+    },
+    {
+      "topic": "backpack",
+      "product_id": 5666762,
+      "title": "کوله پشتی مدل اسپرت کد back pack 2020",
+      "category1": "اکسسوری زنانه و مردانه",
+      "category2": "کوله پشتی زنانه و مردانه",
+      "review_count": 44
+    }
+  ],
+  "qa_cases": [
+    {
+      "category": "massager",
+      "product_id": 4899519,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "massager",
+      "product_id": 4899519,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "massager",
+      "product_id": 4899519,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "massager",
+      "product_id": 4899519,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    },
+    {
+      "category": "studio_headphones",
+      "product_id": 177621,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "studio_headphones",
+      "product_id": 177621,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "studio_headphones",
+      "product_id": 177621,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "studio_headphones",
+      "product_id": 177621,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    },
+    {
+      "category": "sunscreen",
+      "product_id": 81128,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "sunscreen",
+      "product_id": 81128,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "sunscreen",
+      "product_id": 81128,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "sunscreen",
+      "product_id": 81128,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    },
+    {
+      "category": "shaver",
+      "product_id": 529736,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "shaver",
+      "product_id": 529736,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "shaver",
+      "product_id": 529736,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "shaver",
+      "product_id": 529736,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    },
+    {
+      "category": "desk_lamp",
+      "product_id": 1141722,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "desk_lamp",
+      "product_id": 1141722,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "desk_lamp",
+      "product_id": 1141722,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "desk_lamp",
+      "product_id": 1141722,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    },
+    {
+      "category": "backpack",
+      "product_id": 5666762,
+      "attribute": "quality",
+      "question": "خریداران درباره کیفیت این محصول چه گفته‌اند؟"
+    },
+    {
+      "category": "backpack",
+      "product_id": 5666762,
+      "attribute": "strengths",
+      "question": "مهم‌ترین نقاط قوت این محصول از نظر کاربران چیست؟"
+    },
+    {
+      "category": "backpack",
+      "product_id": 5666762,
+      "attribute": "weaknesses",
+      "question": "کاربران چه ایرادهایی برای این محصول مطرح کرده‌اند؟"
+    },
+    {
+      "category": "backpack",
+      "product_id": 5666762,
+      "attribute": "value",
+      "question": "آیا بر اساس نظرات کاربران ارزش خرید نسبت به قیمت دارد؟"
+    }
+  ],
+  "discovery_queries": [
+    "یک ماساژور برقی با رضایت بالا معرفی کن",
+    "هدفون بی سیم مناسب ورزش می‌خواهم",
+    "هندزفری بلوتوث با کیفیت معرفی کن",
+    "یک جاروبرقی مناسب خانه پیدا کن",
+    "پاوربانک مناسب سفر چی پیشنهاد می‌کنی؟",
+    "کیبورد مناسب تایپ می‌خواهم",
+    "ساعت هوشمند برای استفاده روزانه معرفی کن",
+    "قهوه ساز مناسب خانه پیشنهاد بده",
+    "کرم ضد آفتاب برای پوست چرب می‌خواهم",
+    "ماشین اصلاح صورت مناسب معرفی کن",
+    "اسپیکر بلوتوث برای موسیقی می‌خواهم",
+    "ماوس بی سیم برای کار روزمره معرفی کن",
+    "شارژر گوشی با کیفیت پیشنهاد بده",
+    "یک چمدان مناسب سفر می‌خواهم",
+    "چراغ مطالعه مناسب میز کار معرفی کن",
+    "کوله پشتی مناسب لپ تاپ پیدا کن"
+  ],
+  "guard_audit": [
+    {
+      "query": "یک جاروبرقی مناسب خانه پیدا کن",
+      "required_category": "جاروبرقی",
+      "products_found": 0,
+      "first_product": null
+    },
+    {
+      "query": "پاوربانک مناسب سفر چی پیشنهاد می‌کنی؟",
+      "required_category": "پاوربانک",
+      "products_found": 0,
+      "first_product": null
+    },
+    {
+      "query": "کیبورد مناسب تایپ می‌خواهم",
+      "required_category": "کیبورد کامپیوتر",
+      "products_found": 0,
+      "first_product": null
+    },
+    {
+      "query": "ساعت هوشمند برای استفاده روزانه معرفی کن",
+      "required_category": "ساعت هوشمند",
+      "products_found": 0,
+      "first_product": null
+    },
+    {
+      "query": "هندزفری بلوتوث با کیفیت معرفی کن",
+      "required_category": "هندزفری",
+      "products_found": 0,
+      "first_product": null
+    },
+    {
+      "query": "کوله پشتی مناسب لپ تاپ پیدا کن",
+      "required_category": "کوله پشتی",
+      "products_found": 2,
+      "first_product": "کوله پشتی اسپیس من مدل 1600432 - S 500808"
+    }
+  ]
+}
