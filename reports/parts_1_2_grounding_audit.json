@@ -1,0 +1,98 @@
+[
+  {
+    "case_id": "5666762_value",
+    "category": "backpack",
+    "attribute": "value",
+    "answer_quality_score": 2,
+    "grounding_score": 1,
+    "reviewer_notes": "Negative value interpretation is slightly stronger than the cited review."
+  },
+  {
+    "case_id": "5666762_weaknesses",
+    "category": "backpack",
+    "attribute": "weaknesses",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Durability and stitching complaints are supported by direct evidence."
+  },
+  {
+    "case_id": "1141722_value",
+    "category": "desk_lamp",
+    "attribute": "value",
+    "answer_quality_score": 2,
+    "grounding_score": 1,
+    "reviewer_notes": "The answer generalizes from selected positive price reviews."
+  },
+  {
+    "case_id": "1141722_weaknesses",
+    "category": "desk_lamp",
+    "attribute": "weaknesses",
+    "answer_quality_score": 1,
+    "grounding_score": 1,
+    "reviewer_notes": "Shipping delay is not clearly separated from product defects."
+  },
+  {
+    "case_id": "4899519_quality",
+    "category": "massager",
+    "attribute": "quality",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Positive and negative quality experiences are supported."
+  },
+  {
+    "case_id": "4899519_value",
+    "category": "massager",
+    "attribute": "value",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Both positive and negative value judgments are directly supported."
+  },
+  {
+    "case_id": "529736_strengths",
+    "category": "shaver",
+    "attribute": "strengths",
+    "answer_quality_score": 2,
+    "grounding_score": 1,
+    "reviewer_notes": "The answer overgeneralizes value satisfaction from limited reviews."
+  },
+  {
+    "case_id": "529736_value",
+    "category": "shaver",
+    "attribute": "value",
+    "answer_quality_score": 2,
+    "grounding_score": 1,
+    "reviewer_notes": "Price evidence is relevant, but overall satisfaction is generalized."
+  },
+  {
+    "case_id": "177621_strengths",
+    "category": "studio_headphones",
+    "attribute": "strengths",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Sound, comfort, build quality, and value claims are supported."
+  },
+  {
+    "case_id": "177621_value",
+    "category": "studio_headphones",
+    "attribute": "value",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Professional value and amplifier requirements are well grounded."
+  },
+  {
+    "case_id": "81128_quality",
+    "category": "sunscreen",
+    "attribute": "quality",
+    "answer_quality_score": 2,
+    "grounding_score": 2,
+    "reviewer_notes": "Quality claims are supported by multiple cited customer reviews."
+  },
+  {
+    "case_id": "81128_value",
+    "category": "sunscreen",
+    "attribute": "value",
+    "answer_quality_score": 1,
+    "grounding_score": 1,
+    "reviewer_notes": "A neutral rating is overinterpreted and price claims are generalized."
+  }
+]

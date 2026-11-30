@@ -18,6 +18,14 @@ _PRICE_PATTERN = re.compile(
     r"\s*(?P<currency>تومان|تومن|ریال)?"
 )
 
+_PRODUCT_TYPE_OVERRIDES = (
+    (("جاروبرقی", "جارو برقی"), "جاروبرقی"),
+    (("پاوربانک", "پاور بانک", "شارژر همراه"), "پاوربانک"),
+    (("ساعت هوشمند", "اسمارت واچ"), "ساعت هوشمند"),
+    (("هندزفری", "ایرباد"), "هندزفری"),
+    (("کوله پشتی", "کوله‌پشتی"), "کوله پشتی"),
+)
+
 
 def normalize_text(text: str) -> str:
     return " ".join(
@@ -86,6 +94,21 @@ class QueryUnderstanding:
 
         brand = self._find_term(normalized, self.brands)
         category = self._find_term(normalized, self.categories)
+
+        for variants, required_category in _PRODUCT_TYPE_OVERRIDES:
+            if any(
+                normalize_text(variant) in normalized
+                for variant in variants
+            ):
+                category = required_category
+                break
+
+        if "کیبورد" in normalized and any(
+            term in normalized
+            for term in ("تایپ", "کامپیوتر")
+        ):
+            category = "کیبورد کامپیوتر"
+
 
         search_query = normalized
         min_price = None

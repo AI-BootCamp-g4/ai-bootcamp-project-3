@@ -34,27 +34,80 @@ class ProductAnswerGenerator:
         self.model = model
         self.reviews_per_product = reviews_per_product
 
-    def _select_reviews(self, product_id: int) -> list[Review]:
+
+    def _select_reviews(
+        self,
+        product_id: int,
+        query: str = "",
+    ) -> list[Review]:
         reviews = [
             review
             for review in self.backend.get_product_reviews(product_id)
             if review.body.strip()
         ]
 
+        if not reviews:
+            return []
+
+        retrieval_query = (
+            query.strip()
+            or "کیفیت کارایی تجربه استفاده نقاط قوت نقاط ضعف"
+        )
+
+        hits = self.backend.search_reviews(
+            retrieval_query,
+            product_id=product_id,
+            top_k=min(40, len(reviews)),
+        )
+
+        ranks = {
+            hit.item.review_id: rank
+            for rank, hit in enumerate(hits)
+        }
+
+        ranked_reviews = sorted(
+            reviews,
+            key=lambda review: (
+                review.review_id not in ranks,
+                ranks.get(review.review_id, len(reviews)),
+                -min(len(review.body), 600),
+                review.review_id,
+            ),
+        )
+
+        detailed_reviews = [
+            review
+            for review in ranked_reviews
+            if len(review.body.strip()) >= 60
+        ]
+
+        candidates = detailed_reviews or ranked_reviews
+
         selected = []
         selected_ids = set()
 
-        for status in ("recommended", "not_recommended", "no_idea"):
-            for review in reviews:
-                if (
-                    review.recommendation_status == status
-                    and review.review_id not in selected_ids
-                ):
+        for status in ("recommended", "not_recommended"):
+            for review in candidates:
+                if review.recommendation_status == status:
                     selected.append(review)
                     selected_ids.add(review.review_id)
                     break
 
-        for review in reviews:
+            if len(selected) >= self.reviews_per_product:
+                return selected[:self.reviews_per_product]
+
+        for review in candidates:
+            if len(selected) >= self.reviews_per_product:
+                break
+
+            if (
+                review.recommendation_status == "recommended"
+                and review.review_id not in selected_ids
+            ):
+                selected.append(review)
+                selected_ids.add(review.review_id)
+
+        for review in candidates:
             if len(selected) >= self.reviews_per_product:
                 break
 
@@ -62,7 +115,8 @@ class ProductAnswerGenerator:
                 selected.append(review)
                 selected_ids.add(review.review_id)
 
-        return selected[:self.reviews_per_product]
+        return selected
+
 
     def generate(
         self,
@@ -83,7 +137,7 @@ class ProductAnswerGenerator:
 
         for suggestion in suggestions:
             product = suggestion.product
-            reviews = self._select_reviews(product.product_id)
+            reviews = self._select_reviews(product.product_id, query)
 
             available_review_ids.update(
                 review.review_id for review in reviews
@@ -119,8 +173,11 @@ class ProductAnswerGenerator:
             "برای هر محصول، عنوان و دلیل پیشنهاد رو کوتاه توضیح بده. "
             "نرخ رضایت فقط بر اساس Reviewهای دارای برچسب "
             "recommended و not_recommended محاسبه شده است. "
-            "این داده‌ها مربوط به یک Development Dataset هستند. "
-            "Reviewهای نمونه را نماینده تمام نظرات فرض نکن. "
+            "Reviewهای ارائه‌شده شواهد منتخب هستند و توزیع "
+            "مثبت و منفی آن‌ها نماینده کل نظرات نیست. "
+            "برای گزارش نسبت رضایت فقط از شمارش "
+            "recommended_count و not_recommended_count استفاده کن. "
+            "انتقاد یک Review را به تمام خریداران تعمیم نده. "
             "هر ادعایی درباره تجربه کاربران باید به Review واقعی "
             "با قالب دقیق [review_id:123] ارجاع داشته باشد. "
             "شناسه Reviewها را تغییر نده. "

@@ -226,6 +226,7 @@ __marimo__/
 data/raw/
 data/processed/
 data/vector_index/
+data/shared/
 *.csv
 *.parquet
 *.faiss
