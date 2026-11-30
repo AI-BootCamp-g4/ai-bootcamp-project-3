@@ -201,6 +201,9 @@ that every part of the question is covered.
 - «چرا از اسباب‌بازی‌های لوکس ما کمتر خرید می‌شود؟» is a sales question but is
   routed to low recommendation: the one routing error on the reviewed set.
 
-Limits: the LLM judge has not been checked against human ratings; the 16
-reviewed questions were also used to fix two routing rules; monetary cost
-needs the bootcamp key's price per token.
+Cost: with gpt-4o-mini prices ($0.15 / $0.60 per 1M input / output tokens)
+a manager answer costs about $0.00035 and a comparison about $0.00048
+(mean tokens per answer in `eval/results/final/summary.md`).
+
+Limits: the human check covers 20 answers; the 16 reviewed questions were also
+used to fix two routing rules.

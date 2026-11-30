@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دستیار هوشمند خرید دیجی‌کالا · گروه ۴</title>
+<style>
+:root{
+  --bg:#eef2f7; --card:#fff; --line:#e3e8ef; --ink:#0f172a; --ink2:#475569; --ink3:#8a96a8;
+  --blue:#2a78d6; --orange:#eb6834; --green:#1baf7a; --violet:#6250d6; --red:#d03b3b; --navy:#0b1f3a;
+  --soft:#e6f0fc; --sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IRANSans","Vazirmatn","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.75}
+header{position:sticky;top:0;z-index:50;color:#fff;padding:22px 34px 0;box-shadow:0 6px 18px -10px rgba(7,22,41,.6);
+  background:radial-gradient(900px 380px at 12% -60px,rgba(57,135,229,.55),transparent 60%),radial-gradient(700px 300px at 90% 130%,rgba(235,104,52,.28),transparent 60%),linear-gradient(225deg,#071629 0%,#0d2a4f 55%,#123d72 100%)}
+.sup{font-size:12px;color:#9ec5f4;font-weight:600;letter-spacing:.02em}
+h1{margin:4px 0 2px;font-size:27px;line-height:1.3}
+h1 span{background:linear-gradient(270deg,#9ec5f4,#ffb38f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hsub{color:#b9c8dc;font-size:13.5px}
+nav{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
+nav button{flex:1 1 0;min-width:120px;border:0;cursor:pointer;text-align:right;font:inherit;color:#c6d4e6;background:rgba(255,255,255,.07);border-radius:12px 12px 0 0;padding:9px 12px 11px;transition:background .2s,color .2s}
+nav button:hover{background:rgba(255,255,255,.13);color:#fff}
+nav button.on{background:var(--bg);color:var(--ink)}
+nav .nm{display:block;font-weight:700;font-size:13.5px;white-space:nowrap}
+nav .mn{display:block;font-size:11.5px;opacity:.8}
+nav .bar{display:block;height:3px;border-radius:3px;margin-top:6px;background:rgba(255,255,255,.18)}
+nav button.on .bar{background:var(--blue)}
+main{max-width:1240px;margin:0 auto;padding:22px 26px 40px}
+section{display:none} section.on{display:block;animation:f .25s ease}
+@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 4px}
+.title h2{margin:0;font-size:24px}
+.who{font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.time{font-size:13px;color:var(--blue);font-weight:700}
+.lead{font-size:16.5px;color:var(--ink2);margin:6px 0 16px;max-width:980px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
+.card h3{margin:0 0 8px;font-size:15.5px;color:var(--navy)}
+.kpi .v{font-size:28px;font-weight:800;color:var(--blue);line-height:1.2;direction:ltr;text-align:right}
+.kpi .l{font-size:13px;color:var(--ink2)}
+.kpi.o .v{color:var(--orange)} .kpi.g .v{color:var(--green)} .kpi.p .v{color:var(--violet)}
+ul{margin:0;padding-right:20px} li{margin:3px 0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow .s{background:var(--soft);border:1px solid #cfe0f5;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.flow .s small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.flow .a{color:var(--ink3);font-size:18px}
+.bars .r{display:grid;grid-template-columns:200px 1fr 62px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.bars .t{height:14px;background:#edf1f6;border-radius:8px;overflow:hidden}
+.bars .t i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.bars .r.hl .t i{background:var(--orange)} .bars .r.gr .t i{background:#a9b5c6}
+.bars .n{direction:ltr;text-align:left;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:var(--soft);color:var(--navy);text-align:right;padding:7px 9px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:6px 9px} td.c,th.c{text-align:center}
+.good{color:var(--green);font-weight:700} .bad{color:var(--red);font-weight:700}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;font-size:14px}
+.note b{color:#c2410c}
+.say{margin-top:16px;border:1px dashed #b7c7dc;border-radius:14px;background:#f8fbff}
+.say summary{cursor:pointer;padding:9px 14px;font-weight:700;color:var(--navy);font-size:14px}
+.say div{padding:0 16px 12px;font-size:14px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:1px 9px;margin:2px 0 2px 4px;background:var(--soft);color:var(--navy)}
+.ex{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 14px;font-size:13.5px}
+.ex b{color:#9ec5f4}
+.foot{color:var(--ink3);font-size:12px;text-align:center;margin-top:28px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<header>
+  <div class="sup">بوت‌کمپ هوش مصنوعی کوئرا · دوره ۱۳ · پروژه نهایی · گروه ۴</div>
+  <h1>دستیار هوشمند خرید و <span>تحلیل محصولات دیجی‌کالا</span></h1>
+  <div class="hsub">۱٫۲۸ میلیون ردیف محصول · ۶٫۱۶ میلیون نظر فارسی · جست‌وجو، پرسش‌وپاسخ، مقایسه، تحلیل مدیر و پیش‌بینی پیشنهاد خرید</div>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<!-- 1 -->
+<section data-name="مسئله و معماری" data-min="۳">
+  <div class="title"><h2>مسئله و معماری</h2><span class="who">کل گروه</span><span class="time">۳ دقیقه</span></div>
+  <p class="lead">خریدار نمی‌تواند صدها نظر را بخواند و مدیر دسته نمی‌تواند میلیون‌ها نظر را دستی تحلیل کند. ما یک دستیار فارسی ساختیم که با دادهٔ واقعی جست‌وجو، پاسخ، مقایسه و تحلیل می‌کند و هر ادعایش قابل چک کردن است.</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="v">1.28M</div><div class="l">ردیف محصول (۹۴۸ هزار محصول یکتا)</div></div>
+    <div class="card kpi o"><div class="v">6.16M</div><div class="l">نظر فارسی کاربران</div></div>
+    <div class="card kpi g"><div class="v">4 + 1 + 1</div><div class="l">چهار قابلیت دستیار + پیش‌بینی + ارزیابی</div></div>
+    <div class="card kpi p"><div class="v">768-d</div><div class="l">فضای معنایی مشترک با مدل فارسی Yalda</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>معماری سیستم</h3>
+    <div class="flow">
+      <div class="s">دادهٔ خام<small>CSV محصولات و نظرات</small></div><span class="a">←</span>
+      <div class="s">پاکسازی و آمار<small>pandas روی کل داده</small></div><span class="a">←</span>
+      <div class="s">وکتور دیتابیس<small>Yalda · ۷۶۸ بعد · INT8</small></div><span class="a">←</span>
+      <div class="s">بازیابی<small>معنایی + BM25 + فیلتر</small></div><span class="a">←</span>
+      <div class="s">مدل زبانی<small>gpt-4o-mini از درگاه بوت‌کمپ</small></div><span class="a">←</span>
+      <div class="s">کنترل پاسخ<small>چک عدد و شناسهٔ نظر</small></div><span class="a">←</span>
+      <div class="s">پاسخ و داشبورد</div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>چهار اصل طراحی</h3><ul>
+      <li><b>عدد با کد، توضیح با مدل:</b> درصد و قیمت و رتبه را pandas حساب می‌کند.</li>
+      <li><b>هر ادعا قابل چک:</b> پاسخ‌ها شناسهٔ واقعی نظر را می‌آورند و ارجاع ساختگی رد می‌شود.</li>
+      <li><b>baseline برای هر بخش:</b> هر تصمیم با بهبود اندازه‌گیری‌شده توجیه شده.</li>
+      <li><b>یک مدل embedding مشترک</b> برای همهٔ بخش‌های بازیابی.</li></ul></div>
+    <div class="card"><h3>تقسیم کار</h3><table>
+      <tr><th>بخش</th><th>مسئول</th></tr>
+      <tr><td>داده و وکتور دیتابیس</td><td>سپهر قرشی</td></tr>
+      <tr><td>۱. جست‌وجو و ۲. پرسش‌وپاسخ از نظرات</td><td>محمدمهدی تقی‌پور</td></tr>
+      <tr><td>۳. مقایسهٔ محصولات و ۴. تحلیل مدیر</td><td>مهدی طراح</td></tr>
+      <tr><td>پیش‌بینی وضعیت پیشنهاد خرید</td><td>شهاب علیجانی</td></tr>
+      <tr><td>ارزیابی</td><td>هر نفر برای بخش خودش</td></tr></table></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>مسئله را با یک مثال شروع کنید: «یک کرم ضدآفتاب ۲۰۰ نظر دارد؛ کدام را بخرم؟» و «مدیر می‌خواهد بداند مشتری‌های اسباب‌بازی از چه ناراضی‌اند». بعد معماری را از چپ به راست توضیح دهید و روی اصل «عدد با کد، توضیح با مدل» تأکید کنید؛ این ایدهٔ اصلی همهٔ بخش‌هاست.</div></details>
+</section>
+
+<!-- 2 -->
+<section data-name="داده و وکتور دیتابیس" data-min="۴">
+  <div class="title"><h2>داده و وکتور دیتابیس</h2><span class="who">سپهر قرشی</span><span class="time">۴ دقیقه</span></div>
+  <p class="lead">همهٔ محصولات و نظرات یک بار با مدل فارسی Yalda به بردار تبدیل شدند تا جست‌وجوی معنایی بدون هزینهٔ API و روی کل داده ممکن باشد.</p>
+  <div class="grid g4">
+    <div class="card kpi"><div class="v">596M</div><div class="l">پارامتر Yalda، اجرا با FP16</div></div>
+    <div class="card kpi o"><div class="v">−49.45%</div><div class="l">حجم با INT8: ۱۱٫۴۹ ← ۵٫۸۱ گیگابایت</div></div>
+    <div class="card kpi g"><div class="v">99.93%</div><div class="l">نظرهایی که کامل در ۵۱۲ توکن جا شدند</div></div>
+    <div class="card kpi p"><div class="v">460M</div><div class="l">توکن لازم برای embedding با API (بیش از بودجه)</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>تصمیم‌های طراحی</h3><ul>
+      <li><b>مدل محلی به‌جای API:</b> embedding کل داده با API حدود ۴۶۰ میلیون توکن می‌شد؛ Yalda برای جست‌وجوی فارسی آموزش دیده و روی GPU رایگان اجرا می‌شود.</li>
+      <li><b>متن محصول:</b> عنوان، برند و دسته‌ها با «|»؛ حذف برچسب فیلدها ۲۸٪ توکن کم کرد بدون افت MRR@10.</li>
+      <li><b>متن نظر:</b> عنوان، متن، نقاط قوت و ضعف با برچسب فارسی تا قوت و ضعف قاطی نشود.</li>
+      <li><b>۷۶۸ بعد + نرمال‌سازی L2 + INT8:</b> در آزمون، ۵ پرسش دستی همان ۵ نتیجهٔ اول را با همان ترتیب دادند.</li>
+      <li><b>source_row:</b> فقط شمارهٔ ردیف CSV ذخیره شد؛ متادیتا از فایل اصلی خوانده می‌شود.</li></ul></div>
+    <div class="card"><h3>نکته‌هایی که از داده فهمیدیم</h3>
+      <div class="bars">
+        <div class="r"><span>پیشنهاد می‌کنم</span><div class="t"><i style="width:67.6%"></i></div><span class="n">67.6%</span></div>
+        <div class="r gr"><span>بدون وضعیت</span><div class="t"><i style="width:14.5%"></i></div><span class="n">14.5%</span></div>
+        <div class="r"><span>نظری ندارم</span><div class="t"><i style="width:9.7%"></i></div><span class="n">9.7%</span></div>
+        <div class="r hl"><span>پیشنهاد نمی‌کنم</span><div class="t"><i style="width:8.2%"></i></div><span class="n">8.2%</span></div>
+      </div>
+      <ul style="margin-top:8px">
+        <li>یک‌چهارم ردیف‌های محصول تکراری بودند (۱٫۲۸ میلیون ← ۹۴۸ هزار).</li>
+        <li>امتیاز صفر یعنی «امتیاز نداده» (۸۰٪ آن‌ها پیشنهاد کرده‌اند) و از میانگین حذف شد.</li>
+        <li>هر محصول حداکثر حدود ۲۰۰ نظر دارد؛ «پرنظر» نشانهٔ محبوبیت واقعی نیست.</li>
+        <li>کلاس‌ها به‌شدت نامتوازن‌اند؛ برای همین Macro F1 معیار است.</li></ul></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>روی دلیل انتخاب مدل محلی تأکید کنید (بودجهٔ API) و نشان دهید فشرده‌سازی INT8 نصف حجم را کم کرد بدون تغییر نتایج. نکته‌های داده را کوتاه بگویید؛ هر کدام یک تصمیم در بخش‌های بعدی را توضیح می‌دهد.</div></details>
+</section>
+
+<!-- 3 -->
+<section data-name="جست‌وجو و پرسش‌وپاسخ" data-min="۶">
+  <div class="title"><h2>۱. جست‌وجوی محصول · ۲. پرسش‌وپاسخ از نظرات</h2><span class="who">محمدمهدی تقی‌پور</span><span class="time">۶ دقیقه</span></div>
+  <p class="lead">کاربر نیازش را به فارسی می‌گوید، سیستم فیلترها (قیمت، برند، دسته) را از جمله درمی‌آورد و با جست‌وجوی معنایی محصول پیدا می‌کند. برای سؤال دربارهٔ یک محصول، نظرهای مرتبط پیدا و جواب با شناسهٔ نظر ساخته می‌شود.</p>
+  <div class="grid g4">
+    <div class="card kpi g"><div class="v">24/24</div><div class="l">سؤال پرسش‌وپاسخ جواب داده شد</div></div>
+    <div class="card kpi"><div class="v">100%</div><div class="l">شناسه‌های ارجاع معتبر</div></div>
+    <div class="card kpi o"><div class="v">5.68 s</div><div class="l">میانگین زمان پاسخ پرسش‌وپاسخ</div></div>
+    <div class="card kpi p"><div class="v">68.75%</div><div class="l">پوشش بازیابی در ۱۶ سناریوی جست‌وجو</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>کیفیت بازیابی نظر (Precision@8)</h3>
+      <div class="bars">
+        <div class="r hl"><span>BM25 متمرکز بر ویژگی</span><div class="t"><i style="width:75%"></i></div><span class="n">0.75</span></div>
+        <div class="r"><span>BM25 ساده</span><div class="t"><i style="width:58.3%"></i></div><span class="n">0.58</span></div>
+        <div class="r gr"><span>Yalda</span><div class="t"><i style="width:54.2%"></i></div><span class="n">0.54</span></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink2);margin:8px 0 0">Precision@3 برای BM25 متمرکز: ۱٫۰۰. با فیلتر مرتبط بودن قیمت، Precision@8 سؤال قیمت از ۰٫۶۳ به ۰٫۸۸ رسید. برچسب‌ها دستی و نمونه کوچک است.</p></div>
+    <div class="card"><h3>معماری</h3>
+      <div class="flow">
+        <div class="s">جملهٔ کاربر</div><span class="a">←</span>
+        <div class="s">فهم پرسش<small>نوع محصول، قیمت، برند</small></div><span class="a">←</span>
+        <div class="s">جست‌وجوی معنایی<small>بردار محصولات</small></div><span class="a">←</span>
+        <div class="s">آمار پیشنهاد<small>از نظرهای هر محصول</small></div><span class="a">←</span>
+        <div class="s">پاسخ با ارجاع</div>
+      </div>
+      <h3 style="margin-top:12px">تحلیل خطا</h3><ul>
+        <li>پرسش «قدرت» با انتقاد از «مادون قرمز» قاطی شد ← بازیابی بر اساس ویژگی.</li>
+        <li>پرسش قیمت به نظرهای کلی کیفیت ارجاع می‌داد ← فیلتر مرتبط بودن قیمت.</li>
+        <li>جست‌وجو: ۵ پرسش بدون نتیجه به‌خاطر پوشش ناقص نوع محصول در کاتالوگ.</li></ul></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>یک نمونهٔ واقعی نشان دهید (ماساژور برقی، سؤال وزن/قیمت). بگویید چرا برای پرسش دربارهٔ یک ویژگی، BM25 متمرکز بهتر از بردار معنایی بود و Yalda به‌عنوان جایگزین می‌ماند. محدودیت را صادقانه بگویید: درستی شناسه به معنی درستی معنایی نیست و ۱۲ مورد با بررسی کیفی ۱٫۵ از ۲ گرفتند.</div></details>
+</section>
+
+<!-- 4 -->
+<section data-name="مقایسه و تحلیل مدیر" data-min="۶">
+  <div class="title"><h2>۳. مقایسهٔ محصولات · ۴. تحلیل برای مدیر</h2><span class="who">مهدی طراح</span><span class="time">۶ دقیقه</span></div>
+  <p class="lead">عددها را کد روی همهٔ نظرها حساب می‌کند، مدل فقط توضیح می‌دهد، و جواب قبل از نمایش با داده چک می‌شود. پاسخ مقایسه سه لایه دارد: دادهٔ مستقیم، شواهد نظرات با شناسه، و استنتاج مدل.</p>
+  <div class="grid g4">
+    <div class="card kpi g"><div class="v">52% → 100%</div><div class="l">یافتهٔ اصلی درست در گزارش مدیر</div></div>
+    <div class="card kpi"><div class="v">50% → 100%</div><div class="l">عددهای گزارش منطبق با داده</div></div>
+    <div class="card kpi o"><div class="v">0% → 100%</div><div class="l">برندهٔ بی‌جا برای دو گزینهٔ هم‌سطح اعلام نشد</div></div>
+    <div class="card kpi p"><div class="v">$0.0005</div><div class="l">هزینهٔ هر پاسخ مقایسه (gpt-4o-mini)</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>روش</h3><ul>
+      <li><b>آمار:</b> pandas روی کل داده؛ شکایت‌ها و نقاط قوت در ۱۸ جنبهٔ ثابت («گرونه» و «قیمت بالا» یکی شمرده می‌شوند).</li>
+      <li><b>مدیر:</b> تشخیص نوع سؤال با قواعد (۵۱ از ۵۳ بدون صدا زدن مدل)، تطبیق دسته با difflib، آزمون کروسکال‌والیس برای برندها، «شکایت متمایز» هر برند.</li>
+      <li><b>مقایسه:</b> نظرهای شاهد با Yalda (همان تنظیمات وکتور دیتابیس گروه)، خروجی JSON مدل با شناسهٔ نظر، حذف ارجاع ساختگی، اختلاف درصد و «نزدیک بودن» با کد.</li></ul>
+      <div class="ex" style="margin-top:10px"><b>نمونه:</b> «کدوم ضدآفتاب برای پوست چرب بهتره؟» ← جدول دادهٔ دو محصول + «برای پوست‌های چرب خوب نیست» (#54444463) و «برای پوست چرب عالیه» (#49377189) ← پیشنهاد مدل با برچسب «استنتاج».</div></div>
+    <div class="card"><h3>کیفیت پیدا کردن نظر شاهد (۱۸ جفت، داور مستقل)</h3>
+      <div class="bars">
+        <div class="r hl"><span>Yalda (پیش‌فرض)</span><div class="t"><i style="width:74%"></i></div><span class="n">74%</span></div>
+        <div class="r"><span>BM25 گروه</span><div class="t"><i style="width:72%"></i></div><span class="n">72%</span></div>
+        <div class="r gr"><span>کلیدواژه</span><div class="t"><i style="width:66%"></i></div><span class="n">66%</span></div>
+      </div>
+      <h3 style="margin-top:12px">اعتبارسنجی داور خودکار با ارزیابی انسانی (۲۰ پاسخ)</h3>
+      <table><tr><th>معیار</th><th class="c">نتیجه</th></tr>
+        <tr><td>همبستگی اسپیرمن (مفید بودن)</td><td class="c">0.58 (p = 0.007)</td></tr>
+        <tr><td>اختلاف حداکثر یک امتیاز</td><td class="c good">95%</td></tr>
+        <tr><td>نقطهٔ کور داور</td><td class="c">سؤال دوبخشی که نیمه جواب داده شد</td></tr></table>
+      <h3 style="margin-top:12px">تحلیل خطا</h3><ul>
+        <li>مدل اختلاف ۲۰ واحدی را «کمتر از ۳» حساب کرد ← اختلاف را کد می‌دهد.</li>
+        <li>حالت پایه از ۱۵۰ نظر «ریزش مو» را شکایت اول گفت و عدد ساخت؛ در داده «قیمت» اول است.</li></ul></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>با مثال مدیر شروع کنید («مشتری‌ها از چی نوشت‌افزار ناراضی‌اند؟»: کیفیت و جنس ۲۲٪، رنگ ۱۹٪، قیمت ۱۴٪؛ هر ۱۱ عدد با داده منطبق). بعد مقایسهٔ سه‌لایه را نشان دهید. خطای «۲۰ واحد = کمتر از ۳» بهترین دلیل اصل «عدد با کد» است.</div></details>
+</section>
+
+<!-- 5 -->
+<section data-name="پیش‌بینی پیشنهاد خرید" data-min="۶">
+  <div class="title"><h2>پیش‌بینی وضعیت پیشنهاد خرید</h2><span class="who">شهاب علیجانی</span><span class="time">۶ دقیقه</span></div>
+  <p class="lead">از روی متن نظر پیش‌بینی می‌کنیم کاربر خرید را پیشنهاد کرده، نکرده یا نظری ندارد. مدلی که همیشه «پیشنهاد می‌کنم» بگوید ۷۹٪ دقت دارد ولی Macro F1 آن فقط ۰٫۲۹ است.</p>
+  <div class="grid g4">
+    <div class="card kpi g"><div class="v">0.7565</div><div class="l">Macro F1 مدل نهایی روی تست</div></div>
+    <div class="card kpi"><div class="v">3.91M</div><div class="l">متن یکتا، تقسیم بر اساس محصول</div></div>
+    <div class="card kpi o"><div class="v">2,700/s</div><div class="l">نظر در ثانیه روی GPU T4، بدون هزینهٔ API</div></div>
+    <div class="card kpi p"><div class="v">$0.089</div><div class="l">کل هزینهٔ LLM این بخش</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Macro F1 روی تست (۳۹۴٬۹۵۴ نظر)</h3>
+      <div class="bars">
+        <div class="r hl"><span>FaBERT، ۱٫۱ میلیون نظر</span><div class="t"><i style="width:75.65%"></i></div><span class="n">0.7565</span></div>
+        <div class="r"><span>FaBERT، ۳۰۰ هزار نظر</span><div class="t"><i style="width:74.71%"></i></div><span class="n">0.7471</span></div>
+        <div class="r gr"><span>فقط ستاره (مرجع، نه متن)</span><div class="t"><i style="width:72.99%"></i></div><span class="n">0.7299</span></div>
+        <div class="r"><span>TF-IDF + رگرسیون لجستیک</span><div class="t"><i style="width:71.02%"></i></div><span class="n">0.7102</span></div>
+        <div class="r gr"><span>gpt-4o-mini few-shot*</span><div class="t"><i style="width:67.54%"></i></div><span class="n">0.6754</span></div>
+        <div class="r gr"><span>همیشه پرتکرارترین کلاس</span><div class="t"><i style="width:28.75%"></i></div><span class="n">0.2875</span></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink3);margin:6px 0 0">* روی ۶۰۰ نظر؛ FaBERT روی همان ۶۰۰ نظر ۰٫۷۴۰۲.</p></div>
+    <div class="card"><h3>روش و تصمیم‌ها</h3><ul>
+      <li><b>بدون نشت:</b> هر محصول با md5 شناسه‌اش به یکی از ۱۰ سطل رفت (۸ آموزش، ۱ val، ۱ تست)؛ تست فقط یک بار آخر کار.</li>
+      <li><b>قانون ۰٫۰۰۵:</b> روش پیچیده‌تر فقط اگر روی val دست‌کم ۰٫۰۰۵ بهتر باشد.</li>
+      <li><b>رد شد:</b> TookaBERT-Large (+۰٫۰۰۴۳)، ترکیب مدل‌ها (+۰٫۰۰۱۶)، مسیریاب LLM (+۰٫۰۰۱۱)، INT8 روی CPU (۳٫۳۵ برابر سریع‌تر ولی ۰٫۰۱۵ افت).</li></ul>
+      <table style="margin-top:10px"><tr><th>F1 هر کلاس (مدل نهایی)</th><th class="c">F1</th></tr>
+        <tr><td>پیشنهاد می‌کنم</td><td class="c good">0.943</td></tr>
+        <tr><td>پیشنهاد نمی‌کنم</td><td class="c">0.784</td></tr>
+        <tr><td>نظری ندارم</td><td class="c bad">0.542</td></tr></table>
+      <div class="note" style="margin-top:10px"><b>ارزیابی انسانی:</b> روی ۱۵۰ نظر، توافق انسان با برچسب‌های اصلی Macro F1 ۰٫۷۲ بود و مدل با انسان ۰٫۷۹؛ یعنی سقف کار تا حدی از خود برچسب‌هاست، به‌ویژه «نظری ندارم».</div></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>اول بگویید چرا دقت معیار مناسبی نیست. بعد اهمیت تقسیم بر اساس محصول (نشت) و قانون انتخاب روی val را بگویید. نتیجه: فاین‌تیون FaBERT حدود ۰٫۰۴۶ بهتر از TF-IDF و از مدل «فقط ستاره» هم بهتر؛ LLM ارزان‌تر نبود و بهتر هم نبود. ضعف اصلی کلاس «نظری ندارم» است که حتی برای انسان هم مبهم است.</div></details>
+</section>
+
+<!-- 6 -->
+<section data-name="ارزیابی و جمع‌بندی" data-min="۳">
+  <div class="title"><h2>ارزیابی سیستم و جمع‌بندی</h2><span class="who">کل گروه</span><span class="time">۳ دقیقه</span></div>
+  <p class="lead">هر بخش روی همهٔ محورهای صورت پروژه سنجیده شد و هر کدام یک baseline دارد.</p>
+  <div class="card"><table>
+    <tr><th>محور ارزیابی</th><th>جست‌وجو و پرسش‌وپاسخ</th><th>مقایسه و تحلیل مدیر</th><th>پیش‌بینی پیشنهاد</th></tr>
+    <tr><td>کیفیت پاسخ</td><td>کیفیت ۱٫۸۳ از ۲ (۱۲ مورد)</td><td>مفید بودن (داور): ۴٫۵ و ۴٫۴۵ از ۵</td><td>—</td></tr>
+    <tr><td>Grounding</td><td>شناسه‌ها ۱۰۰٪ معتبر؛ ۱٫۵ از ۲</td><td>عددها ۱۰۰٪ منطبق؛ ارجاع ۹۹٪</td><td>—</td></tr>
+    <tr><td>کیفیت بازیابی</td><td>Precision@3 = ۱٫۰۰</td><td>۷۴٪ نظر مرتبط (Yalda)</td><td>—</td></tr>
+    <tr><td>Macro F1</td><td>—</td><td>—</td><td class="good">۰٫۷۵۶۵</td></tr>
+    <tr><td>Latency</td><td>۵٫۷ ثانیه</td><td>۶٫۲ و ۷٫۹ ثانیه</td><td>~۰٫۴ میلی‌ثانیه برای هر نظر روی T4</td></tr>
+    <tr><td>Cost</td><td>۴۷٬۵۵۵ توکن برای ۴۰ سناریو</td><td>۰٫۰۰۰۳۵ و ۰٫۰۰۰۴۸ دلار برای هر پاسخ</td><td>کل ۰٫۰۸۹ دلار</td></tr>
+    <tr><td>تحلیل خطا</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>کارهای امتیازی انجام‌شده</h3>
+      <span class="tag">بازیابی بهتر: BM25 متمرکز + جایگزین معنایی</span>
+      <span class="tag">فاین‌تیون FaBERT: +۰٫۰۴۶ از TF-IDF</span>
+      <span class="tag">مسیریاب: قواعد پیش از مدل، مسیریاب TF-IDF</span>
+      <span class="tag">اعتبارسنجی داور با ارزیابی انسانی</span>
+      <span class="tag">داشبورد تعاملی مدیر و خریدار</span>
+      <span class="tag">INT8 برای بردارها (−۴۹٪) و کش پاسخ (۷٫۳ ثانیه ← ~۰)</span></div>
+    <div class="card"><h3>محدودیت‌ها و قدم بعد</h3><ul>
+      <li>پوشش نوع محصول در کاتالوگ کامل نیست؛ بعضی جست‌وجوها نتیجه ندارند.</li>
+      <li>درستی شناسهٔ ارجاع، درستی معنایی را تضمین نمی‌کند؛ نمونه‌های بررسی دستی کوچک‌اند.</li>
+      <li>کلاس «نظری ندارم» حتی برای انسان مبهم است.</li>
+      <li>قدم بعد: یک رابط واحد که هر سؤال را به قابلیت درست بفرستد.</li></ul></div>
+  </div>
+  <details class="say"><summary>نکته‌های گفتاری</summary><div>جدول را سطر به سطر نخوانید؛ فقط بگویید هر محور صورت پروژه پوشش داده شده و یکی دو عدد مهم را برجسته کنید. با پیام اصلی تمام کنید: «عدد با کد، توضیح با مدل، و هر ادعا با داده چک می‌شود.»</div></details>
+</section>
+
+<!-- 7 -->
+<section data-name="پرسش و پاسخ" data-min="۲">
+  <div class="title"><h2>پرسش و پاسخ</h2><span class="who">کل گروه</span><span class="time">۲ دقیقه</span></div>
+  <p class="lead">پرسش‌های محتمل داورها و جواب کوتاه.</p>
+  <div class="grid g2">
+    <div class="card"><h3>چرا مدل embedding محلی و نه API؟</h3><p>کل داده حدود ۴۶۰ میلیون توکن می‌شد و از بودجه بیشتر بود؛ Yalda فارسی است، روی GPU رایگان اجرا می‌شود و هزینهٔ هر جست‌وجو صفر است.</p></div>
+    <div class="card"><h3>از کجا معلوم مدل عدد نمی‌سازد؟</h3><p>عددها را کد حساب می‌کند و هر عدد پاسخ با داده تطبیق داده می‌شود؛ عدد بی‌پشتوانه علامت می‌خورد. در ارزیابی نهایی ۱۰۰٪ عددها منطبق بودند.</p></div>
+    <div class="card"><h3>نشت داده در پیش‌بینی چطور گرفته شد؟</h3><p>تقسیم بر اساس محصول: هیچ محصول و هیچ متنی بین آموزش، val و تست مشترک نیست؛ تست فقط یک بار آخر کار استفاده شد.</p></div>
+    <div class="card"><h3>داور LLM قابل اعتماد است؟</h3><p>از خانوادهٔ مدل دیگری است و با ارزیابی انسانی روی ۲۰ پاسخ سنجیده شد: ۹۵٪ با اختلاف حداکثر یک امتیاز. نقطهٔ کورش (سؤال دوبخشی) را هم گزارش کردیم.</p></div>
+    <div class="card"><h3>چرا LLM برای پیش‌بینی استفاده نشد؟</h3><p>gpt-4o-mini با few-shot به ۰٫۶۷۵ رسید و FaBERT روی همان نظرها ۰٫۷۴۰؛ مسیریاب ترکیبی هم بهبود معناداری نداد.</p></div>
+    <div class="card"><h3>هزینه چقدر است؟</h3><p>یک پاسخ مقایسه حدود ۰٫۰۰۰۵ دلار؛ پیش‌بینی پیشنهاد هزینهٔ API ندارد؛ با کش، سؤال تکراری صفر توکن مصرف می‌کند.</p></div>
+  </div>
+</section>
+
+<div class="foot">QBC13 · گروه ۴ · دادهٔ دیجی‌کالا (نسخهٔ ثابت RadeAI) · کلیدهای ← و → برای جابه‌جایی بین بخش‌ها</div>
+</main>
+<script>
+const secs=[...document.querySelectorAll('section')], nav=document.getElementById('nav');
+secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="nm">${i+1}. ${s.dataset.name}</span><span class="mn">${s.dataset.min} دقیقه</span><span class="bar"></span>`;b.onclick=()=>show(i);nav.appendChild(b)});
+function show(i){secs.forEach((s,j)=>s.classList.toggle('on',j===i));[...nav.children].forEach((b,j)=>b.classList.toggle('on',j===i));window.scrollTo({top:0});try{localStorage.setItem('tab',i)}catch(e){}}
+let cur=0;try{cur=+localStorage.getItem('tab')||0}catch(e){}
+if(/^#\d+$/.test(location.hash))cur=+location.hash.slice(1)-1;
+show(Math.min(cur,secs.length-1));
+document.addEventListener('keydown',e=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowLeft'&&i<secs.length-1)show(i+1);if(e.key==='ArrowRight'&&i>0)show(i-1)});
+</script>
+</body>
+</html>
