@@ -315,32 +315,32 @@ tr.best td{background:#fff1f3;font-weight:650}
     <tr><td>Failure analysis</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td></tr></table></div>
   <div class="card" style="margin-top:14px"><h3>Bonus work: what we built and what it measurably changed</h3>
     <table>
-      <tr><th style="width:19%">Bonus item (brief)</th><th style="width:37%">What we did</th><th style="width:30%">Measured effect</th><th>Part</th></tr>
-      <tr><td><b>Better retrieval</b><br><span class="muted">hybrid / re-ranking · 4 pts</span></td>
+      <tr><th style="width:19%">Bonus item</th><th style="width:37%">What we did</th><th style="width:30%">Measured effect</th><th>Part</th></tr>
+      <tr><td><b>Better retrieval</b><br><span class="muted">hybrid / re-ranking</span></td>
           <td>Attribute-aware BM25 for questions about one feature, Yalda semantic search as fallback, and a price-relevance filter that drops generic reviews from value-for-money answers. Comparison evidence chosen with Yalda vectors instead of keywords.</td>
           <td>Review Precision@8 0.58 → <b>0.75</b> · price questions 0.63 → <b>0.88</b> · comparison evidence 66% → <b>74%</b> relevant</td>
           <td>Discovery &amp; QA · Comparison</td></tr>
-      <tr><td><b>Fine-tuning</b><br><span class="muted">vs a proper baseline · 4 pts</span></td>
+      <tr><td><b>Fine-tuning</b><br><span class="muted">vs a proper baseline</span></td>
           <td>Three Persian encoders screened under the same budget; FaBERT fine-tuned on 1.1 M reviews with a leakage-free product split, class-bias tuning and calibrated probabilities.</td>
           <td>Macro F1 0.7102 (TF-IDF) → <b>0.7565</b> (+0.046); also above the star-rating-only reference (0.7299)</td>
           <td>Prediction</td></tr>
-      <tr><td><b>Router / multi-model</b><br><span class="muted">cost or quality · 3 pts</span></td>
+      <tr><td><b>Router / multi-model</b><br><span class="muted">cost or quality</span></td>
           <td>Manager questions are routed by rules first and reach the LLM only when the rules are unsure. For prediction, a TF-IDF model answers confident cases and FaBERT the rest on CPU.</td>
           <td><b>51 / 53</b> manager questions routed with no LLM call · CPU prediction <b>1.92×</b> faster for −0.0047 Macro F1</td>
           <td>Manager analytics · Prediction</td></tr>
-      <tr><td><b>Advanced evaluation</b><br><span class="muted">validated with humans · 3 pts</span></td>
+      <tr><td><b>Advanced evaluation</b><br><span class="muted">validated with humans</span></td>
           <td>LLM-as-a-judge from a different model family, scored against human ratings on 20 blind answers; numbers and citations also checked by code. For prediction, 150 reviews relabelled by a human.</td>
           <td>Judge vs human: Spearman <b>0.58</b>, <b>95%</b> within one point · model–human agreement <b>0.79</b> vs human–label 0.72</td>
           <td>Comparison &amp; manager · Prediction</td></tr>
-      <tr><td><b>UI / dashboard</b><br><span class="muted">for shopper or manager · 3 pts</span></td>
+      <tr><td><b>UI / dashboard</b><br><span class="muted">for shopper or manager</span></td>
           <td>Streamlit app: manager tab (free Persian question, chart of the computed result next to the report) and comparison tab (title search, pick 2–3 products, cited evidence). Each answer shows latency, tokens, matched numbers and valid citations.</td>
           <td>Every answer is shown with its own quality checks, live</td>
           <td>Comparison &amp; manager</td></tr>
-      <tr><td><b>Caching &amp; quantization</b><br><span class="muted">cost or latency · 3 pts</span></td>
+      <tr><td><b>Caching &amp; quantization</b><br><span class="muted">cost or latency</span></td>
           <td>Review and product vectors stored as INT8 with one scale per row. Deterministic LLM answers cached in SQLite. Repeated texts cached in the classifier.</td>
           <td>Vectors 11.49 → <b>5.81 GB</b> with the same top-5 · repeated question 7.3 s → <b>~0 s</b>, 11,584 → <b>0</b> tokens · classifier cache <b>1.35×</b> faster</td>
           <td>Vector DB · Comparison · Prediction</td></tr>
-      <tr><td><b>Presentation</b><br><span class="muted">story and demo · 2 pts</span></td>
+      <tr><td><b>Presentation</b><br><span class="muted">story and demo</span></td>
           <td>This dashboard: one page per part, each with its baseline, measured gain and failure analysis.</td>
           <td>–</td><td>Whole team</td></tr>
     </table></div>
