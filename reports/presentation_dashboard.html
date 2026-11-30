@@ -1,309 +1,346 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دستیار هوشمند خرید دیجی‌کالا · گروه ۴</title>
+<title>Digikala Intelligent Shopping Assistant · Group 4</title>
 <style>
 :root{
   --bg:#eef2f7; --card:#fff; --line:#e3e8ef; --ink:#0f172a; --ink2:#475569; --ink3:#8a96a8;
-  --blue:#2a78d6; --orange:#eb6834; --green:#1baf7a; --violet:#6250d6; --red:#d03b3b; --navy:#0b1f3a;
+  --blue:#2a78d6; --orange:#eb6834; --green:#1baf7a; --violet:#6250d6; --red:#d03b3b; --navy:#0b1f3a; --dk:#ef4056;
   --soft:#e6f0fc; --sh:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.18);
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IRANSans","Vazirmatn","Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.75}
-header{position:sticky;top:0;z-index:50;color:#fff;padding:22px 34px 0;box-shadow:0 6px 18px -10px rgba(7,22,41,.6);
-  background:radial-gradient(900px 380px at 12% -60px,rgba(57,135,229,.55),transparent 60%),radial-gradient(700px 300px at 90% 130%,rgba(235,104,52,.28),transparent 60%),linear-gradient(225deg,#071629 0%,#0d2a4f 55%,#123d72 100%)}
-.sup{font-size:12px;color:#9ec5f4;font-weight:600;letter-spacing:.02em}
-h1{margin:4px 0 2px;font-size:27px;line-height:1.3}
-h1 span{background:linear-gradient(270deg,#9ec5f4,#ffb38f);-webkit-background-clip:text;background-clip:text;color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:14.5px;line-height:1.55}
+.fa{font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;direction:rtl;unicode-bidi:isolate}
+header{position:sticky;top:0;z-index:50;color:#fff;padding:20px 34px 0;box-shadow:0 6px 18px -10px rgba(7,22,41,.6);
+  background:radial-gradient(900px 380px at 88% -60px,rgba(57,135,229,.55),transparent 60%),radial-gradient(700px 300px at 10% 130%,rgba(239,64,86,.30),transparent 60%),linear-gradient(135deg,#071629 0%,#0d2a4f 55%,#123d72 100%)}
+header::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
+.hrow{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.sup{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9ec5f4;font-weight:600}
+h1{margin:4px 0 2px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.01em;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+h1 span{background:linear-gradient(90deg,#9ec5f4,#ffb3bd);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hsub{color:#b9c8dc;font-size:13.5px}
-nav{display:flex;gap:6px;margin-top:16px;overflow-x:auto}
-nav button{flex:1 1 0;min-width:120px;border:0;cursor:pointer;text-align:right;font:inherit;color:#c6d4e6;background:rgba(255,255,255,.07);border-radius:12px 12px 0 0;padding:9px 12px 11px;transition:background .2s,color .2s}
+.logo{background:#fff;border-radius:14px;padding:10px 16px;box-shadow:0 6px 20px -8px rgba(0,0,0,.45);display:flex;align-items:center;gap:12px}
+.logo svg{height:30px;width:auto;display:block}
+.logo small{color:var(--ink3);font-size:11px;line-height:1.25;border-left:1px solid var(--line);padding-left:12px}
+nav{position:relative;z-index:1;display:flex;gap:6px;margin-top:16px;overflow-x:auto}
+nav button{flex:1 1 0;min-width:130px;border:0;cursor:pointer;text-align:left;font:inherit;color:#c6d4e6;background:rgba(255,255,255,.07);border-radius:12px 12px 0 0;padding:9px 12px 11px;transition:background .2s,color .2s}
 nav button:hover{background:rgba(255,255,255,.13);color:#fff}
 nav button.on{background:var(--bg);color:var(--ink)}
-nav .nm{display:block;font-weight:700;font-size:13.5px;white-space:nowrap}
-nav .mn{display:block;font-size:11.5px;opacity:.8}
+nav .nm{display:block;font-weight:650;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav .mn{display:block;font-size:11.5px;opacity:.75}
 nav .bar{display:block;height:3px;border-radius:3px;margin-top:6px;background:rgba(255,255,255,.18)}
-nav button.on .bar{background:var(--blue)}
-main{max-width:1240px;margin:0 auto;padding:22px 26px 40px}
+nav button.on .bar{background:var(--dk)}
+main{max-width:1260px;margin:0 auto;padding:22px 26px 36px}
 section{display:none} section.on{display:block;animation:f .25s ease}
 @keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 4px}
-.title h2{margin:0;font-size:24px}
-.who{font-size:13px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
-.time{font-size:13px;color:var(--blue);font-weight:700}
-.lead{font-size:16.5px;color:var(--ink2);margin:6px 0 16px;max-width:980px}
+.title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 2px}
+.title h2{margin:0;font-size:24px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.who{font-size:12.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.time{font-size:12.5px;color:var(--blue);font-weight:700}
+.lead{font-size:16px;color:var(--ink2);margin:6px 0 16px;max-width:1040px}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--sh)}
-.card h3{margin:0 0 8px;font-size:15.5px;color:var(--navy)}
-.kpi .v{font-size:28px;font-weight:800;color:var(--blue);line-height:1.2;direction:ltr;text-align:right}
-.kpi .l{font-size:13px;color:var(--ink2)}
-.kpi.o .v{color:var(--orange)} .kpi.g .v{color:var(--green)} .kpi.p .v{color:var(--violet)}
-ul{margin:0;padding-right:20px} li{margin:3px 0}
+.card h3{margin:0 0 9px;font-size:14px;color:var(--navy);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:28px;font-weight:800;color:var(--blue);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.kpi.o .v{color:var(--orange)} .kpi.g .v{color:var(--green)} .kpi.p .v{color:var(--violet)} .kpi.r .v{color:var(--dk)}
+ul{margin:0;padding-left:18px} li{margin:3px 0}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.flow .s{background:var(--soft);border:1px solid #cfe0f5;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--navy)}
-.flow .s small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
-.flow .a{color:var(--ink3);font-size:18px}
-.bars .r{display:grid;grid-template-columns:200px 1fr 62px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+.flow .s{background:var(--soft);border:1px solid #cfe0f5;border-radius:12px;padding:7px 12px;font-size:13px;font-weight:650;color:var(--navy)}
+.flow .s small{display:block;font-weight:400;color:var(--ink2);font-size:11.5px}
+.flow .a{color:var(--ink3);font-size:17px}
+.bars .r{display:grid;grid-template-columns:230px 1fr 58px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
 .bars .t{height:14px;background:#edf1f6;border-radius:8px;overflow:hidden}
 .bars .t i{display:block;height:100%;border-radius:8px;background:var(--blue)}
-.bars .r.hl .t i{background:var(--orange)} .bars .r.gr .t i{background:#a9b5c6}
-.bars .n{direction:ltr;text-align:left;font-weight:700;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{background:var(--soft);color:var(--navy);text-align:right;padding:7px 9px;font-weight:700}
-td{border-bottom:1px solid var(--line);padding:6px 9px} td.c,th.c{text-align:center}
-.good{color:var(--green);font-weight:700} .bad{color:var(--red);font-weight:700}
-.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;font-size:14px}
+.bars .r.hl .t i{background:var(--dk)} .bars .r.gr .t i{background:#a9b5c6}
+.bars .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--soft);color:var(--navy);text-align:left;padding:7px 9px;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:6px 9px;vertical-align:top} td.c,th.c{text-align:center;font-variant-numeric:tabular-nums}
+tr.best td{background:#fff1f3;font-weight:650}
+.good{color:var(--green);font-weight:700} .bad{color:var(--red);font-weight:700} .muted{color:var(--ink3)}
+.note{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:10px 14px;font-size:13.5px}
 .note b{color:#c2410c}
-.say{margin-top:16px;border:1px dashed #b7c7dc;border-radius:14px;background:#f8fbff}
-.say summary{cursor:pointer;padding:9px 14px;font-weight:700;color:var(--navy);font-size:14px}
-.say div{padding:0 16px 12px;font-size:14px;color:var(--ink2)}
-.tag{display:inline-block;font-size:12px;border-radius:10px;padding:1px 9px;margin:2px 0 2px 4px;background:var(--soft);color:var(--navy)}
-.ex{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 14px;font-size:13.5px}
+.tag{display:inline-block;font-size:12px;border-radius:10px;padding:2px 9px;margin:3px 4px 3px 0;background:var(--soft);color:var(--navy)}
+.ex{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 14px;font-size:13px}
 .ex b{color:#9ec5f4}
-.foot{color:var(--ink3);font-size:12px;text-align:center;margin-top:28px}
-.ltr{direction:ltr;unicode-bidi:isolate}
+.foot{color:var(--ink3);font-size:12px;text-align:center;margin-top:26px}
 </style>
 </head>
 <body>
 <header>
-  <div class="sup">بوت‌کمپ هوش مصنوعی کوئرا · دوره ۱۳ · پروژه نهایی · گروه ۴</div>
-  <h1>دستیار هوشمند خرید و <span>تحلیل محصولات دیجی‌کالا</span></h1>
-  <div class="hsub">۱٫۲۸ میلیون ردیف محصول · ۶٫۱۶ میلیون نظر فارسی · جست‌وجو، پرسش‌وپاسخ، مقایسه، تحلیل مدیر و پیش‌بینی پیشنهاد خرید</div>
+  <div class="hrow">
+    <div>
+      <div class="sup">Quera AI Bootcamp · Cohort 13 · Final Project · Group 4</div>
+      <h1>Digikala <span>Intelligent Shopping Assistant</span></h1>
+      <div class="hsub">1.28 M product rows · 6.16 M Persian reviews · search, review QA, comparison, manager analytics and recommendation prediction</div>
+    </div>
+    <div class="logo"><svg role="img" aria-label="Digikala" version="1.1" viewBox="0 0 196.216 48" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <linearGradient id="linearGradient3" x2="1" gradientTransform="matrix(-36.00001 -35.99115 35.99115 -36.00001 34.32128 37.6702)" gradientUnits="userSpaceOnUse">
+   <stop stop-color="#d22c4e" offset="0"/>
+   <stop stop-color="#ee384e" offset=".41677"/>
+   <stop stop-color="#ef5662" offset="1"/>
+  </linearGradient>
+ </defs>
+ <path transform="matrix(1.333333 0 0 -1.333333 0 48)" d="m1.861 36c-1.028 0-1.861-0.833-1.861-1.861l9e-3 -32.285c4e-3 -1.025 0.835-1.854 1.861-1.854h20.826c7.342 0 13.295 5.953 13.295 13.295v9.41c0 7.342-5.953 13.295-13.295 13.295z" fill="url(#linearGradient3)"/>
+ <path transform="matrix(1.333333 0 0 -1.333333 23.994 31.70853)" d="m0 0c-3.944 0-7.671 1.769-10.169 4.781-0.373 0.451-0.277 1.126 0.203 1.461l1.673 1.171c0.427 0.299 1.006 0.216 1.346-0.179 1.732-2.012 4.267-3.19 6.947-3.19s5.215 1.178 6.948 3.19c0.34 0.395 0.919 0.478 1.346 0.179l1.673-1.171c0.479-0.335 0.575-1.01 0.202-1.461-2.498-3.012-6.225-4.781-10.169-4.781" fill="#ffffff" fill-rule="evenodd"/>
+ <path transform="matrix(1.333333 0 0 -1.333333 171.6305 6.6992)" d="m0 0v-19.805c0-0.452-0.571-1.024-1.024-1.024h-2.049c-0.454 0-1.025 0.572-1.025 1.024v19.805c0 0.452 0.571 1.024 1.025 1.024h2.049c0.453 0 1.024-0.572 1.024-1.024m-67.268-4.439c-0.453 0-1.025-0.572-1.025-1.024v-14.342c0-0.452 0.572-1.024 1.025-1.024h2.048c0.454 0 1.025 0.572 1.025 1.024v14.342c0 0.452-0.571 1.024-1.025 1.024zm0 5.463c-0.453 0-1.025-0.572-1.025-1.024v-2.049c0-0.452 0.572-1.024 1.025-1.024h2.048c0.454 0 1.025 0.572 1.025 1.024v2.049c0 0.452-0.571 1.024-1.025 1.024zm24.585-5.463c-0.453 0-1.024-0.572-1.024-1.024v-14.342c0-0.452 0.732-1.046 1.185-1.046l1.888 0.022c0.453 0 1.024 0.572 1.024 1.024v14.342c0 0.452-0.571 1.024-1.024 1.024zm0 5.463c-0.453 0-1.024-0.572-1.024-1.024v-2.049c0-0.452 0.571-1.024 1.024-1.024h2.049c0.453 0 1.024 0.572 1.024 1.024v2.049c0 0.452-0.571 1.024-1.024 1.024zm13.659-13.658 5.702 7.218c0.318 0.394 0.037 0.978-0.469 0.978h-3.262c-0.246 0-0.48-0.11-0.636-0.301l-5.774-7.212v11.951c0 0.452-0.572 1.024-1.025 1.024h-2.049c-0.453 0-1.024-0.572-1.024-1.024v-19.805c0-0.452 0.571-1.024 1.024-1.024h2.049c0.454 0 1.025 0.572 1.025 1.024v6.488l5.777-7.228c0.156-0.193 0.391-0.306 0.64-0.306h3.258c0.506 0 0.787 0.585 0.469 0.978zm-42.342 13.658c0.454 0 1.025-0.572 1.025-1.024v-19.805c0-0.452-0.571-1.024-1.025-1.024h-2.049c-0.453 0-1.024 0.572-1.024 1.024v0.683l-1.074-1.149c-0.291-0.324-0.852-0.558-1.316-0.558h-3.756c-3.296 0-6.147 2.858-6.147 6.146v4.066c0 3.288 2.851 6.178 6.147 6.178h6.146v4.439c0 0.452 0.571 1.024 1.024 1.024zm-11.268-15.707c0-1.058 0.988-2.049 2.049-2.049h6.146v8.195h-6.146c-1.061 0-2.049-0.99-2.049-2.048zm36.878 9.22v-15.708c0-3.288-2.851-5.805-6.146-5.805h-3.168c-0.471 0-0.915 0.221-1.199 0.596l-1.803 2.38c-0.299 0.395-0.132 1.122 0.365 1.122h5.805c1.06 0 2.048 0.649 2.048 1.707v0.342h-6.146c-3.296 0-6.146 2.858-6.146 6.146v4.098c0 3.288 2.85 6.146 6.146 6.146h3.756c0.47 0 0.982-0.378 1.314-0.683l1.076-1.024v0.683c0 0.451 0.573 1.024 1.025 1.024h2.049c0.453 0 1.024-0.572 1.024-1.024m-4.098-3.074h-6.146c-1.061 0-2.049-0.99-2.049-2.048v-4.098c0-1.058 0.988-2.049 2.049-2.049h6.146zm68.293 3.074v-14.342c0-0.452-0.571-1.024-1.024-1.024l-2.049-0.022c-0.454 0-1.025 0.594-1.025 1.046v0.683l-0.929-1.116c-0.283-0.385-0.982-0.591-1.461-0.591h-3.756c-3.296 0-6.146 2.858-6.146 6.146v4.098c0 3.288 2.85 6.146 6.146 6.146h9.22c0.452 0 1.024-0.573 1.024-1.024m-24.585 0v-14.342c0-0.452-0.571-1.024-1.025-1.024l-2.048-0.022c-0.454 0-1.025 0.594-1.025 1.046v0.683l-0.929-1.116c-0.284-0.385-0.982-0.591-1.461-0.591h-3.756c-3.296 0-6.147 2.858-6.147 6.146v4.098c0 3.288 2.851 6.146 6.147 6.146h9.219c0.453 0 1.025-0.573 1.025-1.024m14.341-11.269h6.146v8.195h-6.146c-1.06 0-2.049-0.99-2.049-2.048v-4.098c0-1.058 0.989-2.049 2.049-2.049m-24.585 0h6.146v8.195h-6.146c-1.061 0-2.049-0.99-2.049-2.048v-4.098c0-1.058 0.988-2.049 2.049-2.049" fill="#ef394e" fill-rule="evenodd"/>
+</svg><small>Data: Digikala products<br>and comments (RadeAI)</small></div>
+  </div>
   <nav id="nav"></nav>
 </header>
 <main>
 
 <!-- 1 -->
-<section data-name="مسئله و معماری" data-min="۳">
-  <div class="title"><h2>مسئله و معماری</h2><span class="who">کل گروه</span><span class="time">۳ دقیقه</span></div>
-  <p class="lead">خریدار نمی‌تواند صدها نظر را بخواند و مدیر دسته نمی‌تواند میلیون‌ها نظر را دستی تحلیل کند. ما یک دستیار فارسی ساختیم که با دادهٔ واقعی جست‌وجو، پاسخ، مقایسه و تحلیل می‌کند و هر ادعایش قابل چک کردن است.</p>
+<section data-name="Overview" data-min="3">
+  <div class="title"><h2>Problem &amp; Architecture</h2><span class="who">Whole team</span><span class="time">3 min</span></div>
+  <p class="lead">A shopper cannot read hundreds of reviews, and a category manager cannot analyse millions of them by hand. We built a Persian assistant that searches, answers, compares and analyses from real data, and every claim it makes can be checked.</p>
   <div class="grid g4">
-    <div class="card kpi"><div class="v">1.28M</div><div class="l">ردیف محصول (۹۴۸ هزار محصول یکتا)</div></div>
-    <div class="card kpi o"><div class="v">6.16M</div><div class="l">نظر فارسی کاربران</div></div>
-    <div class="card kpi g"><div class="v">4 + 1 + 1</div><div class="l">چهار قابلیت دستیار + پیش‌بینی + ارزیابی</div></div>
-    <div class="card kpi p"><div class="v">768-d</div><div class="l">فضای معنایی مشترک با مدل فارسی Yalda</div></div>
+    <div class="card kpi"><div class="v">1.28 M</div><div class="l">product rows (948 k unique products)</div></div>
+    <div class="card kpi r"><div class="v">6.16 M</div><div class="l">Persian user reviews</div></div>
+    <div class="card kpi g"><div class="v">4 + 1 + 1</div><div class="l">assistant capabilities + prediction + evaluation</div></div>
+    <div class="card kpi p"><div class="v">768-d</div><div class="l">one shared semantic space (Yalda)</div></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>معماری سیستم</h3>
+  <div class="card" style="margin-top:14px"><h3>System architecture</h3>
     <div class="flow">
-      <div class="s">دادهٔ خام<small>CSV محصولات و نظرات</small></div><span class="a">←</span>
-      <div class="s">پاکسازی و آمار<small>pandas روی کل داده</small></div><span class="a">←</span>
-      <div class="s">وکتور دیتابیس<small>Yalda · ۷۶۸ بعد · INT8</small></div><span class="a">←</span>
-      <div class="s">بازیابی<small>معنایی + BM25 + فیلتر</small></div><span class="a">←</span>
-      <div class="s">مدل زبانی<small>gpt-4o-mini از درگاه بوت‌کمپ</small></div><span class="a">←</span>
-      <div class="s">کنترل پاسخ<small>چک عدد و شناسهٔ نظر</small></div><span class="a">←</span>
-      <div class="s">پاسخ و داشبورد</div>
+      <div class="s">Raw data<small>products + reviews CSV</small></div><span class="a">→</span>
+      <div class="s">Cleaning &amp; statistics<small>pandas on the full data</small></div><span class="a">→</span>
+      <div class="s">Vector database<small>Yalda · 768-d · INT8</small></div><span class="a">→</span>
+      <div class="s">Retrieval<small>semantic + BM25 + filters</small></div><span class="a">→</span>
+      <div class="s">LLM<small>gpt-4o-mini via bootcamp gateway</small></div><span class="a">→</span>
+      <div class="s">Answer checks<small>numbers + review IDs</small></div><span class="a">→</span>
+      <div class="s">Answer &amp; dashboard</div>
     </div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>چهار اصل طراحی</h3><ul>
-      <li><b>عدد با کد، توضیح با مدل:</b> درصد و قیمت و رتبه را pandas حساب می‌کند.</li>
-      <li><b>هر ادعا قابل چک:</b> پاسخ‌ها شناسهٔ واقعی نظر را می‌آورند و ارجاع ساختگی رد می‌شود.</li>
-      <li><b>baseline برای هر بخش:</b> هر تصمیم با بهبود اندازه‌گیری‌شده توجیه شده.</li>
-      <li><b>یک مدل embedding مشترک</b> برای همهٔ بخش‌های بازیابی.</li></ul></div>
-    <div class="card"><h3>تقسیم کار</h3><table>
-      <tr><th>بخش</th><th>مسئول</th></tr>
-      <tr><td>داده و وکتور دیتابیس</td><td>سپهر قرشی</td></tr>
-      <tr><td>۱. جست‌وجو و ۲. پرسش‌وپاسخ از نظرات</td><td>محمدمهدی تقی‌پور</td></tr>
-      <tr><td>۳. مقایسهٔ محصولات و ۴. تحلیل مدیر</td><td>مهدی طراح</td></tr>
-      <tr><td>پیش‌بینی وضعیت پیشنهاد خرید</td><td>شهاب علیجانی</td></tr>
-      <tr><td>ارزیابی</td><td>هر نفر برای بخش خودش</td></tr></table></div>
+    <div class="card"><h3>Design principles</h3><ul>
+      <li><b>Numbers by code, explanation by the LLM.</b> Rates, prices and rankings are computed with pandas.</li>
+      <li><b>Every claim is checkable.</b> Answers cite real review IDs; invented citations are rejected.</li>
+      <li><b>A baseline for every part.</b> Each design choice is justified by a measured gain.</li>
+      <li><b>One embedding model</b> shared by every retrieval component.</li></ul></div>
+    <div class="card"><h3>Team</h3><table>
+      <tr><th>Part</th><th>Owner</th></tr>
+      <tr><td>Data &amp; vector database</td><td>Sepehr Ghorashi</td></tr>
+      <tr><td>1. Product discovery · 2. Review QA</td><td>Mohammad Mahdi Taghi pour</td></tr>
+      <tr><td>3. Product comparison · 4. Manager analytics</td><td>Mahdi Tarrah</td></tr>
+      <tr><td>Recommendation-status prediction</td><td>Shahab Alijani</td></tr>
+      <tr><td>Evaluation</td><td>each owner, for their part</td></tr></table></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>مسئله را با یک مثال شروع کنید: «یک کرم ضدآفتاب ۲۰۰ نظر دارد؛ کدام را بخرم؟» و «مدیر می‌خواهد بداند مشتری‌های اسباب‌بازی از چه ناراضی‌اند». بعد معماری را از چپ به راست توضیح دهید و روی اصل «عدد با کد، توضیح با مدل» تأکید کنید؛ این ایدهٔ اصلی همهٔ بخش‌هاست.</div></details>
 </section>
 
 <!-- 2 -->
-<section data-name="داده و وکتور دیتابیس" data-min="۴">
-  <div class="title"><h2>داده و وکتور دیتابیس</h2><span class="who">سپهر قرشی</span><span class="time">۴ دقیقه</span></div>
-  <p class="lead">همهٔ محصولات و نظرات یک بار با مدل فارسی Yalda به بردار تبدیل شدند تا جست‌وجوی معنایی بدون هزینهٔ API و روی کل داده ممکن باشد.</p>
+<section data-name="Data &amp; Vectors" data-min="4">
+  <div class="title"><h2>Data &amp; Vector Database</h2><span class="who">Sepehr Ghorashi</span><span class="time">4 min</span></div>
+  <p class="lead">Every product and review was embedded once with Yalda, a Persian retrieval model, so semantic search runs over the full data without API cost.</p>
   <div class="grid g4">
-    <div class="card kpi"><div class="v">596M</div><div class="l">پارامتر Yalda، اجرا با FP16</div></div>
-    <div class="card kpi o"><div class="v">−49.45%</div><div class="l">حجم با INT8: ۱۱٫۴۹ ← ۵٫۸۱ گیگابایت</div></div>
-    <div class="card kpi g"><div class="v">99.93%</div><div class="l">نظرهایی که کامل در ۵۱۲ توکن جا شدند</div></div>
-    <div class="card kpi p"><div class="v">460M</div><div class="l">توکن لازم برای embedding با API (بیش از بودجه)</div></div>
+    <div class="card kpi"><div class="v">596 M</div><div class="l">Yalda parameters, run in FP16</div></div>
+    <div class="card kpi r"><div class="v">−49.45%</div><div class="l">storage with INT8: 11.49 → 5.81 GB</div></div>
+    <div class="card kpi g"><div class="v">99.93%</div><div class="l">reviews fully covered by 512 tokens</div></div>
+    <div class="card kpi p"><div class="v">460 M</div><div class="l">tokens an embedding API would need (over budget)</div></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>تصمیم‌های طراحی</h3><ul>
-      <li><b>مدل محلی به‌جای API:</b> embedding کل داده با API حدود ۴۶۰ میلیون توکن می‌شد؛ Yalda برای جست‌وجوی فارسی آموزش دیده و روی GPU رایگان اجرا می‌شود.</li>
-      <li><b>متن محصول:</b> عنوان، برند و دسته‌ها با «|»؛ حذف برچسب فیلدها ۲۸٪ توکن کم کرد بدون افت MRR@10.</li>
-      <li><b>متن نظر:</b> عنوان، متن، نقاط قوت و ضعف با برچسب فارسی تا قوت و ضعف قاطی نشود.</li>
-      <li><b>۷۶۸ بعد + نرمال‌سازی L2 + INT8:</b> در آزمون، ۵ پرسش دستی همان ۵ نتیجهٔ اول را با همان ترتیب دادند.</li>
-      <li><b>source_row:</b> فقط شمارهٔ ردیف CSV ذخیره شد؛ متادیتا از فایل اصلی خوانده می‌شود.</li></ul></div>
-    <div class="card"><h3>نکته‌هایی که از داده فهمیدیم</h3>
+    <div class="card"><h3>Design decisions</h3><ul>
+      <li><b>Local model instead of an API:</b> embedding everything via API needed ~460 M tokens; Yalda is trained for Persian search and runs on a free GPU.</li>
+      <li><b>Product text:</b> title, brand, categories joined with “|”; dropping field labels saved 28% tokens with MRR@10 unchanged (1.00).</li>
+      <li><b>Review text:</b> title, body, pros, cons with Persian labels so strengths and weaknesses are not mixed.</li>
+      <li><b>768 dims + L2 + INT8:</b> five hand-written queries kept the same top-5 results in the same order.</li>
+      <li><b>source_row only:</b> vectors store the CSV row index; metadata stays in the original files.</li></ul>
+      <table style="margin-top:10px"><tr><th>Index</th><th class="c">Rows</th><th class="c">Token limit</th><th class="c">Coverage</th><th class="c">Size</th></tr>
+        <tr><td>Products</td><td class="c">1,283,496</td><td class="c">128</td><td class="c">&gt;99.99%</td><td class="c">1.00 GB</td></tr>
+        <tr><td>Reviews</td><td class="c">6,156,289</td><td class="c">512</td><td class="c">99.93%</td><td class="c">4.81 GB</td></tr></table></div>
+    <div class="card"><h3>What the data taught us</h3>
       <div class="bars">
-        <div class="r"><span>پیشنهاد می‌کنم</span><div class="t"><i style="width:67.6%"></i></div><span class="n">67.6%</span></div>
-        <div class="r gr"><span>بدون وضعیت</span><div class="t"><i style="width:14.5%"></i></div><span class="n">14.5%</span></div>
-        <div class="r"><span>نظری ندارم</span><div class="t"><i style="width:9.7%"></i></div><span class="n">9.7%</span></div>
-        <div class="r hl"><span>پیشنهاد نمی‌کنم</span><div class="t"><i style="width:8.2%"></i></div><span class="n">8.2%</span></div>
+        <div class="r"><span>Recommended</span><div class="t"><i style="width:67.6%"></i></div><span class="n">67.6%</span></div>
+        <div class="r gr"><span>No label</span><div class="t"><i style="width:14.5%"></i></div><span class="n">14.5%</span></div>
+        <div class="r"><span>No idea</span><div class="t"><i style="width:9.7%"></i></div><span class="n">9.7%</span></div>
+        <div class="r hl"><span>Not recommended</span><div class="t"><i style="width:8.2%"></i></div><span class="n">8.2%</span></div>
       </div>
-      <ul style="margin-top:8px">
-        <li>یک‌چهارم ردیف‌های محصول تکراری بودند (۱٫۲۸ میلیون ← ۹۴۸ هزار).</li>
-        <li>امتیاز صفر یعنی «امتیاز نداده» (۸۰٪ آن‌ها پیشنهاد کرده‌اند) و از میانگین حذف شد.</li>
-        <li>هر محصول حداکثر حدود ۲۰۰ نظر دارد؛ «پرنظر» نشانهٔ محبوبیت واقعی نیست.</li>
-        <li>کلاس‌ها به‌شدت نامتوازن‌اند؛ برای همین Macro F1 معیار است.</li></ul></div>
+      <ul style="margin-top:10px">
+        <li>A quarter of product rows were duplicates (1.28 M → 948 k).</li>
+        <li>A rating of 0 means “not rated” (80% of them recommend) and is excluded from averages.</li>
+        <li>Each product has at most ~200 reviews, so “many reviews” is not true popularity.</li>
+        <li>Classes are heavily imbalanced, hence Macro F1 for prediction.</li></ul></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>روی دلیل انتخاب مدل محلی تأکید کنید (بودجهٔ API) و نشان دهید فشرده‌سازی INT8 نصف حجم را کم کرد بدون تغییر نتایج. نکته‌های داده را کوتاه بگویید؛ هر کدام یک تصمیم در بخش‌های بعدی را توضیح می‌دهد.</div></details>
 </section>
 
 <!-- 3 -->
-<section data-name="جست‌وجو و پرسش‌وپاسخ" data-min="۶">
-  <div class="title"><h2>۱. جست‌وجوی محصول · ۲. پرسش‌وپاسخ از نظرات</h2><span class="who">محمدمهدی تقی‌پور</span><span class="time">۶ دقیقه</span></div>
-  <p class="lead">کاربر نیازش را به فارسی می‌گوید، سیستم فیلترها (قیمت، برند، دسته) را از جمله درمی‌آورد و با جست‌وجوی معنایی محصول پیدا می‌کند. برای سؤال دربارهٔ یک محصول، نظرهای مرتبط پیدا و جواب با شناسهٔ نظر ساخته می‌شود.</p>
+<section data-name="Discovery &amp; QA" data-min="6">
+  <div class="title"><h2>1. Product Discovery · 2. Review-Based QA</h2><span class="who">Mohammad Mahdi Taghi pour</span><span class="time">6 min</span></div>
+  <p class="lead">The user describes a need in Persian; the system extracts filters (type, price, brand), retrieves products semantically and ranks them with review statistics. For questions about one product, relevant reviews are retrieved and the answer cites their IDs.</p>
   <div class="grid g4">
-    <div class="card kpi g"><div class="v">24/24</div><div class="l">سؤال پرسش‌وپاسخ جواب داده شد</div></div>
-    <div class="card kpi"><div class="v">100%</div><div class="l">شناسه‌های ارجاع معتبر</div></div>
-    <div class="card kpi o"><div class="v">5.68 s</div><div class="l">میانگین زمان پاسخ پرسش‌وپاسخ</div></div>
-    <div class="card kpi p"><div class="v">68.75%</div><div class="l">پوشش بازیابی در ۱۶ سناریوی جست‌وجو</div></div>
+    <div class="card kpi g"><div class="v">24 / 24</div><div class="l">review QA scenarios answered</div></div>
+    <div class="card kpi"><div class="v">100%</div><div class="l">valid citation IDs</div></div>
+    <div class="card kpi o"><div class="v">5.68 s</div><div class="l">mean QA latency</div></div>
+    <div class="card kpi p"><div class="v">68.75%</div><div class="l">discovery retrieval coverage (16 scenarios)</div></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>کیفیت بازیابی نظر (Precision@8)</h3>
-      <div class="bars">
-        <div class="r hl"><span>BM25 متمرکز بر ویژگی</span><div class="t"><i style="width:75%"></i></div><span class="n">0.75</span></div>
-        <div class="r"><span>BM25 ساده</span><div class="t"><i style="width:58.3%"></i></div><span class="n">0.58</span></div>
-        <div class="r gr"><span>Yalda</span><div class="t"><i style="width:54.2%"></i></div><span class="n">0.54</span></div>
-      </div>
-      <p style="font-size:13px;color:var(--ink2);margin:8px 0 0">Precision@3 برای BM25 متمرکز: ۱٫۰۰. با فیلتر مرتبط بودن قیمت، Precision@8 سؤال قیمت از ۰٫۶۳ به ۰٫۸۸ رسید. برچسب‌ها دستی و نمونه کوچک است.</p></div>
-    <div class="card"><h3>معماری</h3>
-      <div class="flow">
-        <div class="s">جملهٔ کاربر</div><span class="a">←</span>
-        <div class="s">فهم پرسش<small>نوع محصول، قیمت، برند</small></div><span class="a">←</span>
-        <div class="s">جست‌وجوی معنایی<small>بردار محصولات</small></div><span class="a">←</span>
-        <div class="s">آمار پیشنهاد<small>از نظرهای هر محصول</small></div><span class="a">←</span>
-        <div class="s">پاسخ با ارجاع</div>
-      </div>
-      <h3 style="margin-top:12px">تحلیل خطا</h3><ul>
-        <li>پرسش «قدرت» با انتقاد از «مادون قرمز» قاطی شد ← بازیابی بر اساس ویژگی.</li>
-        <li>پرسش قیمت به نظرهای کلی کیفیت ارجاع می‌داد ← فیلتر مرتبط بودن قیمت.</li>
-        <li>جست‌وجو: ۵ پرسش بدون نتیجه به‌خاطر پوشش ناقص نوع محصول در کاتالوگ.</li></ul></div>
+    <div class="card"><h3>Review retrieval baselines (product 21342)</h3>
+      <table><tr><th>Method</th><th class="c">Precision@3</th><th class="c">Precision@8</th></tr>
+        <tr class="best"><td>Focused (attribute-aware) BM25</td><td class="c">1.00</td><td class="c">0.75</td></tr>
+        <tr><td>BM25</td><td class="c">0.78</td><td class="c">0.58</td></tr>
+        <tr><td>Yalda semantic</td><td class="c">0.44</td><td class="c">0.54</td></tr></table>
+      <h3 style="margin-top:14px">Per attribute (focused BM25)</h3>
+      <table><tr><th>Attribute</th><th class="c">P@3</th><th class="c">P@8</th></tr>
+        <tr><td>Weight</td><td class="c">1.00</td><td class="c">0.88</td></tr>
+        <tr><td>Infrared</td><td class="c">1.00</td><td class="c">0.75</td></tr>
+        <tr><td>Power</td><td class="c">0.67</td><td class="c">0.75</td></tr>
+        <tr><td>Price → with price-relevance filter</td><td class="c">1.00</td><td class="c">0.63 → <b>0.88</b></td></tr></table>
+      <p class="muted" style="font-size:12px;margin:6px 0 0">Manually labelled, small sample.</p></div>
+    <div class="card"><h3>40-scenario benchmark</h3>
+      <table><tr><th></th><th class="c">Review QA</th><th class="c">Discovery</th></tr>
+        <tr><td>Scenarios</td><td class="c">24</td><td class="c">16</td></tr>
+        <tr><td>Answered / with citations</td><td class="c">24 / 24</td><td class="c">10 / 16</td></tr>
+        <tr><td>Queries with no result</td><td class="c">0</td><td class="c">5</td></tr>
+        <tr><td>Mean latency</td><td class="c">5.68 s</td><td class="c">4.94 s</td></tr>
+        <tr><td>Tokens</td><td class="c">36,458</td><td class="c">11,097</td></tr>
+        <tr><td>Answer quality / grounding (12 audited)</td><td class="c">1.83 / 1.50 of 2</td><td class="c">–</td></tr></table>
+      <h3 style="margin-top:14px">Failure analysis</h3><ul>
+        <li>“Power” question mixed with infrared criticism → attribute-aware retrieval.</li>
+        <li>Price answers cited generic quality reviews → price-relevance filter.</li>
+        <li>No-result discovery queries → incomplete product-type coverage in the catalog.</li></ul></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>یک نمونهٔ واقعی نشان دهید (ماساژور برقی، سؤال وزن/قیمت). بگویید چرا برای پرسش دربارهٔ یک ویژگی، BM25 متمرکز بهتر از بردار معنایی بود و Yalda به‌عنوان جایگزین می‌ماند. محدودیت را صادقانه بگویید: درستی شناسه به معنی درستی معنایی نیست و ۱۲ مورد با بررسی کیفی ۱٫۵ از ۲ گرفتند.</div></details>
 </section>
 
 <!-- 4 -->
-<section data-name="مقایسه و تحلیل مدیر" data-min="۶">
-  <div class="title"><h2>۳. مقایسهٔ محصولات · ۴. تحلیل برای مدیر</h2><span class="who">مهدی طراح</span><span class="time">۶ دقیقه</span></div>
-  <p class="lead">عددها را کد روی همهٔ نظرها حساب می‌کند، مدل فقط توضیح می‌دهد، و جواب قبل از نمایش با داده چک می‌شود. پاسخ مقایسه سه لایه دارد: دادهٔ مستقیم، شواهد نظرات با شناسه، و استنتاج مدل.</p>
+<section data-name="Compare &amp; Analytics" data-min="6">
+  <div class="title"><h2>3. Product Comparison · 4. Manager Analytics</h2><span class="who">Mahdi Tarrah</span><span class="time">6 min</span></div>
+  <p class="lead">Code computes every number on all reviews, the LLM only explains, and each answer is checked against the data before it is shown. A comparison answer has three layers: data facts, cited review evidence, and labelled model inference.</p>
   <div class="grid g4">
-    <div class="card kpi g"><div class="v">52% → 100%</div><div class="l">یافتهٔ اصلی درست در گزارش مدیر</div></div>
-    <div class="card kpi"><div class="v">50% → 100%</div><div class="l">عددهای گزارش منطبق با داده</div></div>
-    <div class="card kpi o"><div class="v">0% → 100%</div><div class="l">برندهٔ بی‌جا برای دو گزینهٔ هم‌سطح اعلام نشد</div></div>
-    <div class="card kpi p"><div class="v">$0.0005</div><div class="l">هزینهٔ هر پاسخ مقایسه (gpt-4o-mini)</div></div>
+    <div class="card kpi g"><div class="v">52% → 100%</div><div class="l">manager reports with the correct key finding</div></div>
+    <div class="card kpi"><div class="v">50% → 100%</div><div class="l">report numbers that match the data</div></div>
+    <div class="card kpi r"><div class="v">0% → 100%</div><div class="l">no false winner for near-tied products</div></div>
+    <div class="card kpi p"><div class="v">$0.0005</div><div class="l">cost per comparison answer (gpt-4o-mini)</div></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>روش</h3><ul>
-      <li><b>آمار:</b> pandas روی کل داده؛ شکایت‌ها و نقاط قوت در ۱۸ جنبهٔ ثابت («گرونه» و «قیمت بالا» یکی شمرده می‌شوند).</li>
-      <li><b>مدیر:</b> تشخیص نوع سؤال با قواعد (۵۱ از ۵۳ بدون صدا زدن مدل)، تطبیق دسته با difflib، آزمون کروسکال‌والیس برای برندها، «شکایت متمایز» هر برند.</li>
-      <li><b>مقایسه:</b> نظرهای شاهد با Yalda (همان تنظیمات وکتور دیتابیس گروه)، خروجی JSON مدل با شناسهٔ نظر، حذف ارجاع ساختگی، اختلاف درصد و «نزدیک بودن» با کد.</li></ul>
-      <div class="ex" style="margin-top:10px"><b>نمونه:</b> «کدوم ضدآفتاب برای پوست چرب بهتره؟» ← جدول دادهٔ دو محصول + «برای پوست‌های چرب خوب نیست» (#54444463) و «برای پوست چرب عالیه» (#49377189) ← پیشنهاد مدل با برچسب «استنتاج».</div></div>
-    <div class="card"><h3>کیفیت پیدا کردن نظر شاهد (۱۸ جفت، داور مستقل)</h3>
+    <div class="card"><h3>Results vs zero-shot baseline (final run)</h3>
+      <table><tr><th>Metric</th><th class="c">Baseline</th><th class="c">System</th></tr>
+        <tr><td>Manager: key finding correct (50 q)</td><td class="c">52%</td><td class="c good">100%</td></tr>
+        <tr><td>Manager: numbers matching data</td><td class="c">50%</td><td class="c good">100%</td></tr>
+        <tr><td>Manager: routing / category correct (53 q)</td><td class="c">–</td><td class="c good">100% / 100%</td></tr>
+        <tr><td>Comparison: correct winner (clear pairs)</td><td class="c">100%</td><td class="c good">100%</td></tr>
+        <tr><td>Comparison: no false winner (near-tied)</td><td class="c bad">0%</td><td class="c good">100%</td></tr>
+        <tr><td>Comparison: warns on sparse data</td><td class="c">40%</td><td class="c good">100%</td></tr>
+        <tr><td>Comparison: citation validity</td><td class="c">–</td><td class="c good">99%</td></tr>
+        <tr><td>Judge faithfulness, manager / comparison</td><td class="c">1.7 / 4.0</td><td class="c good">5.0 / 5.0</td></tr>
+        <tr><td>Median latency, manager / comparison</td><td class="c">8.0 / 10.1 s</td><td class="c">6.2 / 7.9 s</td></tr></table>
+      <div class="ex" style="margin-top:12px"><b>Example.</b> “Which sunscreen is better for oily skin?” → facts table for both products · “not good for oily skin” (#54444463) vs “great for oily skin” (#49377189) · recommendation labelled as inference.</div></div>
+    <div class="card"><h3>Evidence retrieval: three methods, 18 pairs</h3>
       <div class="bars">
-        <div class="r hl"><span>Yalda (پیش‌فرض)</span><div class="t"><i style="width:74%"></i></div><span class="n">74%</span></div>
-        <div class="r"><span>BM25 گروه</span><div class="t"><i style="width:72%"></i></div><span class="n">72%</span></div>
-        <div class="r gr"><span>کلیدواژه</span><div class="t"><i style="width:66%"></i></div><span class="n">66%</span></div>
+        <div class="r hl"><span>Yalda (default)</span><div class="t"><i style="width:74%"></i></div><span class="n">74%</span></div>
+        <div class="r"><span>Team BM25</span><div class="t"><i style="width:72%"></i></div><span class="n">72%</span></div>
+        <div class="r gr"><span>Keyword aspects</span><div class="t"><i style="width:66%"></i></div><span class="n">66%</span></div>
       </div>
-      <h3 style="margin-top:12px">اعتبارسنجی داور خودکار با ارزیابی انسانی (۲۰ پاسخ)</h3>
-      <table><tr><th>معیار</th><th class="c">نتیجه</th></tr>
-        <tr><td>همبستگی اسپیرمن (مفید بودن)</td><td class="c">0.58 (p = 0.007)</td></tr>
-        <tr><td>اختلاف حداکثر یک امتیاز</td><td class="c good">95%</td></tr>
-        <tr><td>نقطهٔ کور داور</td><td class="c">سؤال دوبخشی که نیمه جواب داده شد</td></tr></table>
-      <h3 style="margin-top:12px">تحلیل خطا</h3><ul>
-        <li>مدل اختلاف ۲۰ واحدی را «کمتر از ۳» حساب کرد ← اختلاف را کد می‌دهد.</li>
-        <li>حالت پایه از ۱۵۰ نظر «ریزش مو» را شکایت اول گفت و عدد ساخت؛ در داده «قیمت» اول است.</li></ul></div>
+      <p class="muted" style="font-size:12px;margin:2px 0 0">Relevant reviews among the 8 retrieved, labelled by an independent judge.</p>
+      <h3 style="margin-top:14px">Judge validated against human ratings (20 answers)</h3>
+      <table><tr><th>Usefulness: human vs LLM judge</th><th class="c">Result</th></tr>
+        <tr><td>Spearman correlation</td><td class="c">0.58 (p = 0.007)</td></tr>
+        <tr><td>Within one point</td><td class="c good">95%</td></tr>
+        <tr><td>Judge blind spot</td><td class="c">two-part question answered halfway</td></tr></table>
+      <h3 style="margin-top:14px">Methods &amp; failures</h3><ul>
+        <li>Manager: rule router (51/53 without an LLM call), difflib category match, Kruskal-Wallis for brands, “distinctive complaint” per brand.</li>
+        <li>The LLM called a 20-point gap “under 3” → the gap is now computed by code.</li>
+        <li>Baseline invented “hair loss” as top complaint from 150 reviews; the data says price.</li></ul></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>با مثال مدیر شروع کنید («مشتری‌ها از چی نوشت‌افزار ناراضی‌اند؟»: کیفیت و جنس ۲۲٪، رنگ ۱۹٪، قیمت ۱۴٪؛ هر ۱۱ عدد با داده منطبق). بعد مقایسهٔ سه‌لایه را نشان دهید. خطای «۲۰ واحد = کمتر از ۳» بهترین دلیل اصل «عدد با کد» است.</div></details>
 </section>
 
 <!-- 5 -->
-<section data-name="پیش‌بینی پیشنهاد خرید" data-min="۶">
-  <div class="title"><h2>پیش‌بینی وضعیت پیشنهاد خرید</h2><span class="who">شهاب علیجانی</span><span class="time">۶ دقیقه</span></div>
-  <p class="lead">از روی متن نظر پیش‌بینی می‌کنیم کاربر خرید را پیشنهاد کرده، نکرده یا نظری ندارد. مدلی که همیشه «پیشنهاد می‌کنم» بگوید ۷۹٪ دقت دارد ولی Macro F1 آن فقط ۰٫۲۹ است.</p>
+<section data-name="Recommendation" data-min="6">
+  <div class="title"><h2>Recommendation-Status Prediction</h2><span class="who">Shahab Alijani</span><span class="time">6 min</span></div>
+  <p class="lead">From a review's text, predict whether the author recommends the product, does not, or has no opinion. Always answering “recommended” gives 79% accuracy but only 0.29 Macro F1.</p>
   <div class="grid g4">
-    <div class="card kpi g"><div class="v">0.7565</div><div class="l">Macro F1 مدل نهایی روی تست</div></div>
-    <div class="card kpi"><div class="v">3.91M</div><div class="l">متن یکتا، تقسیم بر اساس محصول</div></div>
-    <div class="card kpi o"><div class="v">2,700/s</div><div class="l">نظر در ثانیه روی GPU T4، بدون هزینهٔ API</div></div>
-    <div class="card kpi p"><div class="v">$0.089</div><div class="l">کل هزینهٔ LLM این بخش</div></div>
+    <div class="card kpi g"><div class="v">0.7565</div><div class="l">test Macro F1, final model</div></div>
+    <div class="card kpi"><div class="v">3.91 M</div><div class="l">unique texts, split by product</div></div>
+    <div class="card kpi o"><div class="v">2,700 / s</div><div class="l">reviews per second on a T4, no API cost</div></div>
+    <div class="card kpi p"><div class="v">$0.089</div><div class="l">total LLM spend for this part</div></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>Macro F1 روی تست (۳۹۴٬۹۵۴ نظر)</h3>
+    <div class="card"><h3>Test results (394,954 reviews)</h3>
+      <table><tr><th>Model</th><th class="c">Macro F1</th><th class="c">F1 rec.</th><th class="c">F1 not rec.</th><th class="c">F1 no idea</th></tr>
+        <tr class="best"><td>FaBERT, 1.1 M reviews (final)</td><td class="c">0.7565</td><td class="c">0.943</td><td class="c">0.784</td><td class="c">0.542</td></tr>
+        <tr><td>FaBERT, 300 k reviews</td><td class="c">0.7471</td><td class="c">0.936</td><td class="c">0.774</td><td class="c">0.532</td></tr>
+        <tr><td class="muted">Star rating only (reference, not text)</td><td class="c">0.7299</td><td class="c">0.911</td><td class="c">0.752</td><td class="c">0.527</td></tr>
+        <tr><td>TF-IDF + logistic regression</td><td class="c">0.7102</td><td class="c">0.920</td><td class="c">0.738</td><td class="c">0.473</td></tr>
+        <tr><td>Majority class</td><td class="c">0.2875</td><td class="c">0.862</td><td class="c">0</td><td class="c">0</td></tr></table>
+      <h3 style="margin-top:14px">LLM vs fine-tuned model (600 reviews)</h3>
       <div class="bars">
-        <div class="r hl"><span>FaBERT، ۱٫۱ میلیون نظر</span><div class="t"><i style="width:75.65%"></i></div><span class="n">0.7565</span></div>
-        <div class="r"><span>FaBERT، ۳۰۰ هزار نظر</span><div class="t"><i style="width:74.71%"></i></div><span class="n">0.7471</span></div>
-        <div class="r gr"><span>فقط ستاره (مرجع، نه متن)</span><div class="t"><i style="width:72.99%"></i></div><span class="n">0.7299</span></div>
-        <div class="r"><span>TF-IDF + رگرسیون لجستیک</span><div class="t"><i style="width:71.02%"></i></div><span class="n">0.7102</span></div>
-        <div class="r gr"><span>gpt-4o-mini few-shot*</span><div class="t"><i style="width:67.54%"></i></div><span class="n">0.6754</span></div>
-        <div class="r gr"><span>همیشه پرتکرارترین کلاس</span><div class="t"><i style="width:28.75%"></i></div><span class="n">0.2875</span></div>
-      </div>
-      <p style="font-size:12.5px;color:var(--ink3);margin:6px 0 0">* روی ۶۰۰ نظر؛ FaBERT روی همان ۶۰۰ نظر ۰٫۷۴۰۲.</p></div>
-    <div class="card"><h3>روش و تصمیم‌ها</h3><ul>
-      <li><b>بدون نشت:</b> هر محصول با md5 شناسه‌اش به یکی از ۱۰ سطل رفت (۸ آموزش، ۱ val، ۱ تست)؛ تست فقط یک بار آخر کار.</li>
-      <li><b>قانون ۰٫۰۰۵:</b> روش پیچیده‌تر فقط اگر روی val دست‌کم ۰٫۰۰۵ بهتر باشد.</li>
-      <li><b>رد شد:</b> TookaBERT-Large (+۰٫۰۰۴۳)، ترکیب مدل‌ها (+۰٫۰۰۱۶)، مسیریاب LLM (+۰٫۰۰۱۱)، INT8 روی CPU (۳٫۳۵ برابر سریع‌تر ولی ۰٫۰۱۵ افت).</li></ul>
-      <table style="margin-top:10px"><tr><th>F1 هر کلاس (مدل نهایی)</th><th class="c">F1</th></tr>
-        <tr><td>پیشنهاد می‌کنم</td><td class="c good">0.943</td></tr>
-        <tr><td>پیشنهاد نمی‌کنم</td><td class="c">0.784</td></tr>
-        <tr><td>نظری ندارم</td><td class="c bad">0.542</td></tr></table>
-      <div class="note" style="margin-top:10px"><b>ارزیابی انسانی:</b> روی ۱۵۰ نظر، توافق انسان با برچسب‌های اصلی Macro F1 ۰٫۷۲ بود و مدل با انسان ۰٫۷۹؛ یعنی سقف کار تا حدی از خود برچسب‌هاست، به‌ویژه «نظری ندارم».</div></div>
+        <div class="r hl"><span>FaBERT</span><div class="t"><i style="width:74.02%"></i></div><span class="n">0.740</span></div>
+        <div class="r"><span>TF-IDF</span><div class="t"><i style="width:70.11%"></i></div><span class="n">0.701</span></div>
+        <div class="r gr"><span>gpt-4o-mini few-shot</span><div class="t"><i style="width:67.54%"></i></div><span class="n">0.675</span></div>
+        <div class="r gr"><span>gpt-4o-mini zero-shot</span><div class="t"><i style="width:59.99%"></i></div><span class="n">0.600</span></div>
+      </div></div>
+    <div class="card"><h3>Method</h3><ul>
+      <li><b>No leakage:</b> each product hashed (md5) into one of 10 buckets: 8 train, 1 val, 1 test; the test set was used once, at the end.</li>
+      <li><b>0.005 rule:</b> a more complex option replaces a simpler one only if it gains ≥ 0.005 on validation.</li>
+      <li><b>Class bias tuned on validation</b> for the imbalanced classes; probabilities calibrated (temperature 1.086).</li></ul>
+      <h3 style="margin-top:14px">Experiments that did not pass the rule</h3>
+      <table><tr><th>Experiment</th><th class="c">Effect</th><th class="c">Decision</th></tr>
+        <tr><td>TookaBERT-Large (3× larger)</td><td class="c">+0.0043 val</td><td class="c bad">rejected</td></tr>
+        <tr><td>Model ensemble</td><td class="c">+0.0016 val</td><td class="c bad">rejected</td></tr>
+        <tr><td>FaBERT → LLM router</td><td class="c">+0.0011 val</td><td class="c bad">rejected</td></tr>
+        <tr><td>INT8 on CPU</td><td class="c">3.35× faster, −0.015</td><td class="c bad">rejected</td></tr>
+        <tr><td>TF-IDF router on CPU</td><td class="c">1.92× faster, −0.0047</td><td class="c">CPU option</td></tr></table>
+      <div class="note" style="margin-top:12px"><b>Human check (150 reviews):</b> a human agreed with the original labels at Macro F1 0.72, while model–human agreement was 0.79. Part of the ceiling comes from the labels themselves, especially “no idea”.</div></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>اول بگویید چرا دقت معیار مناسبی نیست. بعد اهمیت تقسیم بر اساس محصول (نشت) و قانون انتخاب روی val را بگویید. نتیجه: فاین‌تیون FaBERT حدود ۰٫۰۴۶ بهتر از TF-IDF و از مدل «فقط ستاره» هم بهتر؛ LLM ارزان‌تر نبود و بهتر هم نبود. ضعف اصلی کلاس «نظری ندارم» است که حتی برای انسان هم مبهم است.</div></details>
 </section>
 
 <!-- 6 -->
-<section data-name="ارزیابی و جمع‌بندی" data-min="۳">
-  <div class="title"><h2>ارزیابی سیستم و جمع‌بندی</h2><span class="who">کل گروه</span><span class="time">۳ دقیقه</span></div>
-  <p class="lead">هر بخش روی همهٔ محورهای صورت پروژه سنجیده شد و هر کدام یک baseline دارد.</p>
+<section data-name="Evaluation" data-min="3">
+  <div class="title"><h2>System Evaluation &amp; Wrap-up</h2><span class="who">Whole team</span><span class="time">3 min</span></div>
+  <p class="lead">Every part was measured on every axis the brief asks for, each against a baseline.</p>
   <div class="card"><table>
-    <tr><th>محور ارزیابی</th><th>جست‌وجو و پرسش‌وپاسخ</th><th>مقایسه و تحلیل مدیر</th><th>پیش‌بینی پیشنهاد</th></tr>
-    <tr><td>کیفیت پاسخ</td><td>کیفیت ۱٫۸۳ از ۲ (۱۲ مورد)</td><td>مفید بودن (داور): ۴٫۵ و ۴٫۴۵ از ۵</td><td>—</td></tr>
-    <tr><td>Grounding</td><td>شناسه‌ها ۱۰۰٪ معتبر؛ ۱٫۵ از ۲</td><td>عددها ۱۰۰٪ منطبق؛ ارجاع ۹۹٪</td><td>—</td></tr>
-    <tr><td>کیفیت بازیابی</td><td>Precision@3 = ۱٫۰۰</td><td>۷۴٪ نظر مرتبط (Yalda)</td><td>—</td></tr>
-    <tr><td>Macro F1</td><td>—</td><td>—</td><td class="good">۰٫۷۵۶۵</td></tr>
-    <tr><td>Latency</td><td>۵٫۷ ثانیه</td><td>۶٫۲ و ۷٫۹ ثانیه</td><td>~۰٫۴ میلی‌ثانیه برای هر نظر روی T4</td></tr>
-    <tr><td>Cost</td><td>۴۷٬۵۵۵ توکن برای ۴۰ سناریو</td><td>۰٫۰۰۰۳۵ و ۰٫۰۰۰۴۸ دلار برای هر پاسخ</td><td>کل ۰٫۰۸۹ دلار</td></tr>
-    <tr><td>تحلیل خطا</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div>
+    <tr><th>Axis</th><th>Discovery &amp; review QA</th><th>Comparison &amp; manager</th><th>Recommendation prediction</th></tr>
+    <tr><td>Answer quality</td><td>1.83 / 2 (12 audited)</td><td>usefulness 4.5 / 4.45 of 5 (judge)</td><td class="muted">–</td></tr>
+    <tr><td>Grounding</td><td>100% valid IDs · 1.50 / 2</td><td>100% numbers match · 99% valid citations</td><td class="muted">–</td></tr>
+    <tr><td>Retrieval quality</td><td>Precision@3 = 1.00</td><td>74% relevant evidence (Yalda)</td><td class="muted">–</td></tr>
+    <tr><td>Macro F1</td><td class="muted">–</td><td class="muted">–</td><td class="good">0.7565</td></tr>
+    <tr><td>Latency</td><td>5.7 s</td><td>6.2 s / 7.9 s</td><td>~0.4 ms per review (T4)</td></tr>
+    <tr><td>Cost</td><td>47,555 tokens / 40 scenarios</td><td>$0.00035 / $0.00048 per answer</td><td>$0.089 total</td></tr>
+    <tr><td>Failure analysis</td><td class="good">✓</td><td class="good">✓</td><td class="good">✓</td></tr></table></div>
   <div class="grid g2" style="margin-top:14px">
-    <div class="card"><h3>کارهای امتیازی انجام‌شده</h3>
-      <span class="tag">بازیابی بهتر: BM25 متمرکز + جایگزین معنایی</span>
-      <span class="tag">فاین‌تیون FaBERT: +۰٫۰۴۶ از TF-IDF</span>
-      <span class="tag">مسیریاب: قواعد پیش از مدل، مسیریاب TF-IDF</span>
-      <span class="tag">اعتبارسنجی داور با ارزیابی انسانی</span>
-      <span class="tag">داشبورد تعاملی مدیر و خریدار</span>
-      <span class="tag">INT8 برای بردارها (−۴۹٪) و کش پاسخ (۷٫۳ ثانیه ← ~۰)</span></div>
-    <div class="card"><h3>محدودیت‌ها و قدم بعد</h3><ul>
-      <li>پوشش نوع محصول در کاتالوگ کامل نیست؛ بعضی جست‌وجوها نتیجه ندارند.</li>
-      <li>درستی شناسهٔ ارجاع، درستی معنایی را تضمین نمی‌کند؛ نمونه‌های بررسی دستی کوچک‌اند.</li>
-      <li>کلاس «نظری ندارم» حتی برای انسان مبهم است.</li>
-      <li>قدم بعد: یک رابط واحد که هر سؤال را به قابلیت درست بفرستد.</li></ul></div>
+    <div class="card"><h3>Bonus work</h3>
+      <span class="tag">Better retrieval: focused BM25 + semantic fallback</span>
+      <span class="tag">Fine-tuning: FaBERT +0.046 over TF-IDF</span>
+      <span class="tag">Routers: rules before LLM · TF-IDF CPU router</span>
+      <span class="tag">LLM judge validated against humans</span>
+      <span class="tag">Interactive manager &amp; shopper dashboard</span>
+      <span class="tag">INT8 vectors (−49%) · answer cache (7.3 s → ~0)</span></div>
+    <div class="card"><h3>Limitations &amp; next steps</h3><ul>
+      <li>Product-type coverage in the catalog is incomplete; some searches return nothing.</li>
+      <li>A valid citation ID does not guarantee semantic faithfulness; manual audits are small.</li>
+      <li>“No idea” is ambiguous even for humans.</li>
+      <li>Next: one entry point that routes each question to the right capability.</li></ul></div>
   </div>
-  <details class="say"><summary>نکته‌های گفتاری</summary><div>جدول را سطر به سطر نخوانید؛ فقط بگویید هر محور صورت پروژه پوشش داده شده و یکی دو عدد مهم را برجسته کنید. با پیام اصلی تمام کنید: «عدد با کد، توضیح با مدل، و هر ادعا با داده چک می‌شود.»</div></details>
 </section>
 
 <!-- 7 -->
-<section data-name="پرسش و پاسخ" data-min="۲">
-  <div class="title"><h2>پرسش و پاسخ</h2><span class="who">کل گروه</span><span class="time">۲ دقیقه</span></div>
-  <p class="lead">پرسش‌های محتمل داورها و جواب کوتاه.</p>
+<section data-name="Q &amp; A" data-min="2">
+  <div class="title"><h2>Q &amp; A</h2><span class="who">Whole team</span><span class="time">2 min</span></div>
+  <p class="lead">Likely questions, short answers.</p>
   <div class="grid g2">
-    <div class="card"><h3>چرا مدل embedding محلی و نه API؟</h3><p>کل داده حدود ۴۶۰ میلیون توکن می‌شد و از بودجه بیشتر بود؛ Yalda فارسی است، روی GPU رایگان اجرا می‌شود و هزینهٔ هر جست‌وجو صفر است.</p></div>
-    <div class="card"><h3>از کجا معلوم مدل عدد نمی‌سازد؟</h3><p>عددها را کد حساب می‌کند و هر عدد پاسخ با داده تطبیق داده می‌شود؛ عدد بی‌پشتوانه علامت می‌خورد. در ارزیابی نهایی ۱۰۰٪ عددها منطبق بودند.</p></div>
-    <div class="card"><h3>نشت داده در پیش‌بینی چطور گرفته شد؟</h3><p>تقسیم بر اساس محصول: هیچ محصول و هیچ متنی بین آموزش، val و تست مشترک نیست؛ تست فقط یک بار آخر کار استفاده شد.</p></div>
-    <div class="card"><h3>داور LLM قابل اعتماد است؟</h3><p>از خانوادهٔ مدل دیگری است و با ارزیابی انسانی روی ۲۰ پاسخ سنجیده شد: ۹۵٪ با اختلاف حداکثر یک امتیاز. نقطهٔ کورش (سؤال دوبخشی) را هم گزارش کردیم.</p></div>
-    <div class="card"><h3>چرا LLM برای پیش‌بینی استفاده نشد؟</h3><p>gpt-4o-mini با few-shot به ۰٫۶۷۵ رسید و FaBERT روی همان نظرها ۰٫۷۴۰؛ مسیریاب ترکیبی هم بهبود معناداری نداد.</p></div>
-    <div class="card"><h3>هزینه چقدر است؟</h3><p>یک پاسخ مقایسه حدود ۰٫۰۰۰۵ دلار؛ پیش‌بینی پیشنهاد هزینهٔ API ندارد؛ با کش، سؤال تکراری صفر توکن مصرف می‌کند.</p></div>
+    <div class="card"><h3>Why a local embedding model?</h3><p>Embedding everything through the API needed ~460 M tokens, over budget. Yalda is Persian, runs on a free GPU and search costs nothing.</p></div>
+    <div class="card"><h3>How do you stop the LLM inventing numbers?</h3><p>Code computes the numbers and every number in an answer is matched against the data; unsupported ones are flagged. In the final run 100% matched.</p></div>
+    <div class="card"><h3>How was leakage avoided in prediction?</h3><p>Split by product: no product or text is shared between train, validation and test; the test set was used once.</p></div>
+    <div class="card"><h3>Can the LLM judge be trusted?</h3><p>It is a different model family and was checked against human ratings on 20 answers: 95% within one point. Its blind spot is reported.</p></div>
+    <div class="card"><h3>Why not an LLM for prediction?</h3><p>gpt-4o-mini few-shot reached 0.675 vs 0.740 for FaBERT on the same reviews, and an FaBERT → LLM router gave no meaningful gain.</p></div>
+    <div class="card"><h3>What does it cost?</h3><p>About $0.0005 per comparison answer; prediction has no API cost; cached repeat questions use zero tokens.</p></div>
   </div>
 </section>
 
-<div class="foot">QBC13 · گروه ۴ · دادهٔ دیجی‌کالا (نسخهٔ ثابت RadeAI) · کلیدهای ← و → برای جابه‌جایی بین بخش‌ها</div>
+<div class="foot">QBC13 · Group 4 · Digikala data (RadeAI, pinned revision) · use ← → to move between sections</div>
 </main>
 <script>
 const secs=[...document.querySelectorAll('section')], nav=document.getElementById('nav');
-secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="nm">${i+1}. ${s.dataset.name}</span><span class="mn">${s.dataset.min} دقیقه</span><span class="bar"></span>`;b.onclick=()=>show(i);nav.appendChild(b)});
+secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="nm">${i+1}. ${s.dataset.name}</span><span class="mn">${s.dataset.min} min</span><span class="bar"></span>`;b.onclick=()=>show(i);nav.appendChild(b)});
 function show(i){secs.forEach((s,j)=>s.classList.toggle('on',j===i));[...nav.children].forEach((b,j)=>b.classList.toggle('on',j===i));window.scrollTo({top:0});try{localStorage.setItem('tab',i)}catch(e){}}
 let cur=0;try{cur=+localStorage.getItem('tab')||0}catch(e){}
 if(/^#\d+$/.test(location.hash))cur=+location.hash.slice(1)-1;
-show(Math.min(cur,secs.length-1));
-document.addEventListener('keydown',e=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowLeft'&&i<secs.length-1)show(i+1);if(e.key==='ArrowRight'&&i>0)show(i-1)});
+show(Math.min(Math.max(cur,0),secs.length-1));
+document.addEventListener('keydown',e=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowRight'&&i<secs.length-1)show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
 </script>
 </body>
 </html>
