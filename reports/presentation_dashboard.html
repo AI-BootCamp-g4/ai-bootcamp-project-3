@@ -76,43 +76,50 @@ tr.best td{background:#fff1f3;font-weight:650}
 .exf{margin-top:8px;color:#b9c8dc;font-size:12.5px}
 .foot{color:var(--ink3);font-size:12px;text-align:center;margin-top:26px}
 /* live demo */
-.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:20px;padding:3px 12px;border:1px solid var(--line);background:#fff}
-.pill i{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:20px;padding:3px 12px;border:1px solid var(--line);background:#fff;color:var(--ink2)}
+.pill i{width:9px;height:9px;border-radius:50%;background:#a9b5c6}
 .pill.live{color:#0f7a55;border-color:#b6e7d3;background:#ecfaf4} .pill.live i{background:var(--green);box-shadow:0 0 0 4px rgba(27,175,122,.18)}
 .pill.wait{color:#9a5b00;border-color:#fed7aa;background:#fff7ed} .pill.wait i{background:#f59e0b}
-.pill.off{color:#475569} .pill.off i{background:#a9b5c6}
-.ctl{display:grid;gap:8px}
-.ctl label{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
-.ctl select,.ctl input{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--ink)}
-.ctl input.fa,.ctl select.fa{text-align:right}
-.run{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#ef4056,#d22f45);border-radius:10px;padding:9px 16px;justify-self:start}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.seg button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;text-align:left;color:var(--ink)}
+.seg button b{display:block;font-size:14px} .seg button small{color:var(--ink3);font-size:11.5px}
+.seg button.on{border-color:var(--dk);box-shadow:0 0 0 3px rgba(239,64,86,.12)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.panel{display:none} .panel.on{display:block}
+.ctl{display:grid;gap:9px}
+.row{display:flex;gap:8px}
+.ctl input{flex:1;width:100%;font:inherit;font-size:15px;padding:9px 12px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--ink)}
+.ctl input.fa{text-align:right}
+.run{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#ef4056,#d22f45);border-radius:10px;padding:9px 18px;white-space:nowrap}
 .run:disabled{opacity:.45;cursor:not-allowed}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12.5px;border-radius:10px;padding:4px 10px;background:var(--soft);color:var(--navy);border:1px solid #cfe0f5;cursor:pointer;max-width:100%;text-align:right}
+.chips:empty{display:none}
+.chip{font-size:12.5px;border-radius:10px;padding:4px 10px;background:var(--soft);color:var(--navy);border:1px solid #cfe0f5;cursor:pointer;text-align:right}
 .chip.sel{background:#fff1f3;border-color:#ffc9d1;color:#9f1d31}
 .chip small{color:var(--ink3)}
-.hint{font-size:12px;color:var(--ink3)}
+.try{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.try span{font-size:12px;color:var(--blue);cursor:pointer;border-bottom:1px dashed #9ec5f4}
 .out{margin-top:14px}
-.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 12px}
-@media(max-width:900px){.mrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.m .v{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
+.m{background:var(--bg);border-radius:12px;padding:7px 14px;min-width:130px}
+.m .v{font-size:19px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
 .m .l{font-size:11.5px;color:var(--ink2)}
 .m.ok .v{color:var(--green)}
 .ans{font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;direction:rtl;text-align:right;font-size:14.5px;line-height:1.95}
-.ans h1,.ans h2,.ans h3,.ans h4{font-size:15.5px;margin:12px 0 4px;color:var(--navy)}
+.ans h3{font-size:15px;margin:10px 0 4px;color:var(--navy);text-transform:none;letter-spacing:0}
 .ans ul,.ans ol{padding:0 20px 0 0;margin:4px 0}
 .ans p{margin:6px 0}
 .ans table{direction:rtl;margin:8px 0} .ans th{text-align:right}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 8px;margin-right:6px}
-.badge.lv{background:#ecfaf4;color:#0f7a55} .badge.rc{background:#fff7ed;color:#9a5b00}
-.evi{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;max-height:440px;overflow:auto}
+.cid{font-family:Consolas,monospace;font-size:11.5px;color:#c0263a;direction:ltr;unicode-bidi:isolate}
+.evi{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;max-height:460px;overflow:auto}
 .evi .id{font-family:Consolas,monospace;font-size:12px;color:#c0263a;white-space:nowrap}
 .evi .tx{direction:rtl;text-align:right;font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;border-bottom:1px solid var(--line);padding-bottom:4px}
 .evi .ph{grid-column:1/-1;font-weight:700;color:var(--navy);direction:rtl;text-align:right;margin-top:6px;font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid #cfd8e3;border-top-color:var(--dk);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+.big{font-size:30px;font-weight:800}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cfd8e3;border-top-color:var(--dk);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:13.5px}
+
 </style>
 </head>
 <body>
@@ -393,34 +400,48 @@ tr.best td{background:#fff1f3;font-weight:650}
 </section>
 
 <!-- 7 -->
-<section data-name="Live Demo" data-mn="live · parts 3–4">
-  <div class="title"><h2>Live Demo · Comparison &amp; Manager Analytics</h2><span class="who">Mahdi Tarrah</span><span id="pill" class="pill off"><i></i><span>checking server…</span></span></div>
-  <p class="lead">The real system answers here: pandas on all 6.16 M reviews for the numbers, Yalda for the evidence, gpt-4o-mini for the wording, and the same grounding checks as in the evaluation. Repeated questions come from the cache.</p>
-  <div class="grid g2">
-    <div class="card"><h3>Manager analytics</h3>
-      <div class="ctl">
-        <label for="mPreset">Example question</label>
-        <select id="mPreset" class="fa"></select>
-        <label for="mQ">Question (Persian)</label>
-        <input id="mQ" class="fa" dir="rtl" placeholder="مثلاً: مشتری‌ها از نوشت‌افزار بیشتر از چی ناراضی‌اند؟">
-        <button class="run" id="mRun">Analyse</button>
-      </div></div>
-    <div class="card"><h3>Product comparison</h3>
-      <div class="ctl">
-        <label for="cPreset">Example pair</label>
-        <select id="cPreset" class="fa"></select>
-        <label for="cSearch">Search products by title</label>
-        <input id="cSearch" class="fa" dir="rtl" placeholder="مثلاً: ضد آفتاب سینره">
-        <div class="chips fa" id="cHits"></div>
-        <div class="hint">Selected (2–3):</div>
-        <div class="chips fa" id="cSel"></div>
-        <label for="cQ">Question (optional)</label>
-        <input id="cQ" class="fa" dir="rtl" placeholder="مثلاً: کدوم برای پوست چرب بهتره؟">
-        <button class="run" id="cRun">Compare</button>
-      </div></div>
-  </div>
+<section data-name="Live Demo" data-mn="live">
+  <div class="title"><h2>Live Demo</h2><span id="pill" class="pill off"><i></i><span>checking…</span></span></div>
+  <p class="lead">Each part runs its owner's real code on this computer. Pick a part and ask anything.</p>
+  <div class="seg" id="seg"></div>
+
+  <div class="card panel" data-p="compare">
+    <div class="ctl">
+      <input id="cSearch" class="fa" dir="rtl" placeholder="اسم محصول رو جست‌وجو کن، مثلاً: ضد آفتاب سینره">
+      <div class="chips fa" id="cHits"></div>
+      <div class="chips fa" id="cSel"></div>
+      <div class="row"><input id="cQ" class="fa" dir="rtl" placeholder="سؤال (اختیاری)، مثلاً: کدوم برای پوست چرب بهتره؟"><button class="run" id="cRun">Compare</button></div>
+    </div></div>
+
+  <div class="card panel" data-p="manager">
+    <div class="ctl">
+      <div class="row"><input id="mQ" class="fa" dir="rtl" placeholder="سؤال مدیر، مثلاً: مشتری‌ها از نوشت‌افزار بیشتر از چی ناراضی‌اند؟"><button class="run" id="mRun">Analyse</button></div>
+      <div class="try fa" data-for="mQ">پرتکرارترین شکایت کاربران در دسته‌ی مراقبت پوست چیست؟|برندای شامپو و مراقبت مو رو از نظر رضایت مشتری مقایسه کن|رضایت مشتریای لباس زنانه طی این چند سال بهتر شده یا بدتر؟</div>
+    </div></div>
+
+  <div class="card panel" data-p="discovery">
+    <div class="ctl">
+      <div class="row"><input id="dQ" class="fa" dir="rtl" placeholder="نیازت رو بنویس، مثلاً: ماساژور برقی با رضایت بالا"><button class="run" id="dRun">Find</button></div>
+      <div class="try fa" data-for="dQ">ماساژور برقی بیورر با رضایت بالا|هدفون استودیویی مناسب ضبط|کوله پشتی مناسب لپ تاپ پیدا کن</div>
+    </div></div>
+
+  <div class="card panel" data-p="qa">
+    <div class="ctl">
+      <input id="qSearch" class="fa" dir="rtl" placeholder="اسم محصول رو جست‌وجو کن، مثلاً: ماساژور بیورر">
+      <div class="chips fa" id="qHits"></div>
+      <div class="chips fa" id="qSel"></div>
+      <div class="row"><input id="qQ" class="fa" dir="rtl" placeholder="سؤالت درباره‌ی این محصول، مثلاً: قدرتش چطوره؟"><button class="run" id="qRun">Ask</button></div>
+    </div></div>
+
+  <div class="card panel" data-p="recommendation">
+    <div class="ctl">
+      <div class="row"><input id="rQ" class="fa" dir="rtl" placeholder="یه نظر بنویس، مثلاً: جنسش عالیه ولی سایزش کوچیکه"><button class="run" id="rRun">Predict</button></div>
+      <div class="try fa" data-for="rQ">جنسش عالیه ولی سایزش کوچیکه|بعد از دو هفته خراب شد، اصلا نخرید|نسبت به قیمتش بد نیست</div>
+    </div></div>
+
   <div class="out" id="out"></div>
 </section>
+
 
 <div class="foot">QBC13 · Group 4 · Digikala data (RadeAI, pinned revision) · use ← → to move between sections</div>
 </main>
@@ -434,115 +455,109 @@ show(Math.min(Math.max(cur,0),secs.length-1));
 document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowRight'&&i<secs.length-1)show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
 </script>
 <script>
-/* Live demo: talks to demo_server.py on this computer; without it, replays a
-   recorded run of the same system for the example questions. */
-const API='http://127.0.0.1:8765';
-const REC={"recorded_at": "", "manager_presets": [], "compare_presets": [], "manager": {}, "compare": {}};
-const MP=REC.manager_presets, CP=REC.compare_presets;
+/* Live demo: talks to demo_server.py running on this computer. */
+const API=location.protocol.startsWith('http')?'':'http://127.0.0.1:8765';
+const PARTS=[['compare','Comparison'],['manager','Manager analytics'],['discovery','Discovery'],['qa','Review QA'],['recommendation','Recommendation']];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const fa=n=>Number(n).toLocaleString('en-US');
-let live=false, ready=false, sel=[];
+const num=n=>Number(n||0).toLocaleString('en-US');
+let st={parts:{},owners:{}}, part=null, cSel=[], qSel=null;
 
-function setPill(cls,txt){$('pill').className='pill '+cls;$('pill').lastElementChild.textContent=txt}
+/* ---------- status and part switcher */
+function pill(cls,t){$('pill').className='pill '+cls;$('pill').lastElementChild.textContent=t}
 async function status(){
+  let again=true;
   try{const c=new AbortController();setTimeout(()=>c.abort(),1500);
-    const s=await (await fetch(API+'/api/status',{signal:c.signal})).json();live=true;ready=s.ready;
-    if(s.error)setPill('wait','Server error: '+s.error);
-    else if(!s.ready)setPill('wait','Live · loading data…');
-    else if(s.gateway===false)setPill('wait',s.gateway_note||'LLM gateway unreachable');
-    else setPill('live','Live · '+s.retriever+(s.device?(' on '+(s.device.startsWith('cuda')?'GPU':'CPU')):''));
-    var again=!s.ready||s.gateway===false;
-  }catch(e){live=false;ready=false;again=true;setPill('off','Offline · recorded run of this system')}
-  $('cSearch').disabled=!live; $('cSearch').placeholder=live?'مثلاً: ضد آفتاب سینره':'جست‌وجو فقط وقتی سرور روشن است';
-  if(again)setTimeout(status,live?3000:5000);
+    st=await (await fetch(API+'/api/status',{signal:c.signal})).json();
+    if(st.error)pill('wait','Error: '+st.error);
+    else if(st.gateway===false)pill('wait',st.gateway_note||'LLM gateway unreachable');
+    else if(st.loading)pill('wait','Loading data…');
+    else{pill('live','Live');again=false}
+    if(!st.loading&&st.gateway!==false)again=false;
+  }catch(e){st={parts:{},owners:{}};pill('off','Server not running: start it with “Start Demo”')}
+  drawSeg(); if(again)setTimeout(status,3000);
 }
+function drawSeg(){
+  $('seg').innerHTML=PARTS.map(([k,n])=>{const ok=!!st.parts[k];
+    return `<button data-k="${k}" ${ok?'':'disabled'} class="${k===part?'on':''}" title="${ok?esc(st.parts[k]):(st.loading?'loading…':'not set up on this computer')}"><b>${n}</b><small>${esc(st.owners[k]||'')}</small></button>`}).join('');
+  [...$('seg').children].forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  if(!part||!st.parts[part]){const first=PARTS.find(([k])=>st.parts[k]);if(first)pick(first[0]);else showPanels(null)}
+}
+function pick(k){part=k;[...$('seg').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));showPanels(k);$('out').innerHTML=''}
+function showPanels(k){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===k))}
 
-/* minimal markdown → HTML for the model's Persian answers */
+/* ---------- small renderers */
 function md(s){
-  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
-  const L=String(s||'').split('\n');let h='',list=null,i=0;
-  const close=()=>{if(list){h+=`</${list}>`;list=null}};
-  while(i<L.length){const l=L[i].trim();
-    if(l.startsWith('|')){close();const rows=[];while(i<L.length&&L[i].trim().startsWith('|')){rows.push(L[i].trim());i++}
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[review_id:(\d+)\]/g,'<span class="cid">#$1</span>').replace(/`(.+?)`/g,'<code>$1</code>');
+  const L=String(s||'').split('\n');let h='',list=null,i=0;const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  while(i<L.length){const l=L[i].trim();let m;
+    if(l.startsWith('|')){close();const rows=[];while(i<L.length&&L[i].trim().startsWith('|'))rows.push(L[i++].trim());
       const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
-      const body=rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r));
-      h+='<table>'+body.map((r,j)=>'<tr>'+cells(r).map(c=>j?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table>';continue}
-    let m;
-    if(m=l.match(/^(#{1,4})\s+(.*)/)){close();h+=`<h3>${inl(m[2])}</h3>`}
-    else if(m=l.match(/^(?:[-*•])\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
+      h+='<table>'+rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r)).map((r,j)=>'<tr>'+cells(r).map(c=>j?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table>';continue}
+    if(m=l.match(/^#{1,4}\s+(.*)/)){close();h+=`<h3>${inl(m[1])}</h3>`}
+    else if(m=l.match(/^[-*•]\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
     else if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`}
-    else if(!l){close()}
-    else{close();h+=`<p>${inl(l)}</p>`}
+    else if(!l)close(); else{close();h+=`<p>${inl(l)}</p>`}
     i++}
   close();return h}
+const M=(v,l,ok)=>`<div class="m${ok?' ok':''}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+function metrics(r,extra=''){const u=r.usage||{};
+  return `<div class="mrow">${M((u.latency_s||0).toFixed(1)+' s','response time')}${u.tokens||u.cached_calls?M(num(u.tokens),'tokens'+(u.cached_calls?' · from cache':'')):''}${extra}</div>`}
+const cites=c=>c&&c.cited?M(`${c.valid}/${c.cited}`,'valid review citations',c.valid===c.cited):'';
+function bars(rows,key,lab,color,suffix='%'){const mx=Math.max(...rows.map(r=>+r[key]||0),1);
+  return '<div class="bars">'+rows.map(r=>`<div class="r" style="grid-template-columns:1fr 1.2fr 64px"><span class="fa" style="text-align:right">${esc(r[lab])}</span><div class="t"><i style="width:${(+r[key]/mx*100).toFixed(0)}%;background:${color}"></i></div><span class="n">${r[key]}${suffix}</span></div>`).join('')+'</div>'}
+function evidence(list,group){const by={};list.forEach(e=>(by[group?e.product_id:0]=by[group?e.product_id:0]||[]).push(e));
+  return '<div class="evi">'+Object.values(by).map(g=>(group?`<div class="ph">${esc(g[0].title)}</div>`:'')+g.map(e=>`<span class="id">#${e.comment_id}</span><span class="tx">${esc(e.text)}</span>`).join('')).join('')+'</div>'}
+const two=(a,b)=>`<div class="grid g2"><div class="ans">${a}</div><div>${b}</div></div>`;
+const card=h=>{$('out').innerHTML=`<div class="card">${h}</div>`};
 
-function metrics(r,extra){
-  const u=r.usage||{}, n=(r.checks||{}).numbers;
-  let h=`<div class="mrow"><div class="m"><div class="v">${(u.latency_s??0).toFixed(1)} s</div><div class="l">response time</div></div>`+
-    `<div class="m"><div class="v">${fa(u.tokens??0)}</div><div class="l">tokens${u.cached_calls?` · ${u.cached_calls} from cache`:''}</div></div>`+
-    `<div class="m"><div class="v">${u.llm_calls??0}</div><div class="l">LLM calls</div></div>`;
-  h+=n&&n.numbers?`<div class="m ok"><div class="v">${n.numbers-n.unsupported.length}/${n.numbers}</div><div class="l">numbers matching the data</div></div>`:'<div class="m"><div class="v">–</div><div class="l">numbers checked</div></div>';
-  h+=extra||'<div class="m"><div class="v">–</div><div class="l">&nbsp;</div></div>';
-  return h+'</div>'}
+/* ---------- per-part views */
+const INTENT={complaints:'complaints',praises:'praises',low_recommendation:'low recommendation',brands:'brands',trend:'yearly trend',unsupported:'out of scope'};
+function viewManager(r){const ro=r.routing||{},res=r.results,n=(r.checks||{}).numbers;let side='';
+  if(res){const o=res.overview||{};side=`<div class="mrow" style="margin-top:0">${M(num(o.n_comments),'reviews in category')}${M(o.recommended_pct+'%','recommended')}${M(o.mean_rate,'mean rating')}</div>`;
+    if(ro.intent==='complaints'||ro.intent==='praises')side+=bars((res.aspects||[]).slice(0,8),'share_pct','label',ro.intent==='praises'?'var(--green)':'var(--dk)');
+    else if(ro.intent==='brands'){side+=bars((res.brands||[]).slice(0,10),'recommended_pct','brand','var(--blue)');const t=res.test||{};if('p_value' in t)side+=`<p class="muted">Kruskal-Wallis p = ${Number(t.p_value).toPrecision(2)} · ${t.significant?'significant':'not significant'}</p>`}
+    else if(ro.intent==='trend')side+=bars((res.years||[]).map(y=>({...y,yl:String(y.year)})),'recommended_pct','yl','var(--blue)');
+    else if(ro.intent==='low_recommendation')side+='<table class="fa"><tr><th>محصول</th><th class="c">٪ پیشنهاد</th></tr>'+(res.products||[]).slice(0,8).map(p=>`<tr><td>${esc(p.title)}</td><td class="c">${p.recommended_pct}</td></tr>`).join('')+'</table>'}
+  card(`<span class="muted">${INTENT[ro.intent]||ro.intent||''} · <span class="fa">${esc(ro.category||'')}</span> · ${ro.router==='rules'?'routed by rules':'routed by LLM'}</span>`+
+    metrics(r,n&&n.numbers?M(`${n.numbers-n.unsupported.length}/${n.numbers}`,'numbers match the data',!n.unsupported.length):'')+two(md(r.answer),side))}
+function viewCompare(r){card(metrics(r,cites(r.citations))+two(md(r.answer),'<h3>Reviews given to the model</h3>'+evidence(r.evidence,true)))}
+function viewDiscovery(r){const f=Object.entries(r.filters||{}).map(([k,v])=>`<span class="tag">${k.replace('_',' ')}: <span class="fa">${esc(k==='min_satisfaction'?Math.round(v*100)+'%':v)}</span></span>`).join('');
+  const t='<table class="fa"><tr><th>محصول</th><th class="c">رضایت</th><th class="c">نظر برچسب‌دار</th></tr>'+(r.products||[]).map(p=>`<tr><td>${esc(p.title)}</td><td class="c">${p.satisfaction_pct??'–'}%</td><td class="c">${p.labelled}</td></tr>`).join('')+'</table>';
+  card((f?`<div>${f}</div>`:'')+metrics(r,cites(r.citations))+two(md(r.answer),'<h3>Products found</h3>'+t))}
+function viewQA(r){card(`<span class="muted fa">${esc(r.title)}</span>`+metrics(r,cites(r.citations))+two(md(r.answer),'<h3>Retrieved reviews</h3>'+evidence(r.evidence,false)))}
+const RL={recommended:['پیشنهاد می‌کنم','var(--green)'],not_recommended:['پیشنهاد نمی‌کنم','var(--dk)'],no_idea:['نظری ندارم','#a9b5c6']};
+function viewReco(r){const [fa,col]=RL[r.label]||[r.label,'var(--blue)'];
+  card(metrics(r)+`<div class="grid g2"><div><div class="muted">Predicted label · confidence ${(r.confidence*100).toFixed(0)}%</div><div class="big fa" style="color:${col}">${fa}</div><div class="muted">${r.label}</div></div><div>`+
+    bars(Object.entries(r.probs||{}).map(([k,v])=>({k:(RL[k]||[k])[0],v:Math.round(v*100)})),'v','k','var(--blue)')+'</div></div>')}
 
-function bars(rows,key,lab,color){const mx=Math.max(...rows.map(r=>+r[key]||0),1);
-  return '<div class="bars">'+rows.map(r=>`<div class="r" style="grid-template-columns:1fr 1.2fr 58px"><span class="fa" style="text-align:right">${esc(r[lab])}</span><div class="t"><i style="width:${(+r[key]/mx*100).toFixed(0)}%;background:${color}"></i></div><span class="n">${r[key]}%</span></div>`).join('')+'</div>'}
+/* ---------- calls */
+function busy(){card('<span class="spin"></span>Running…');document.querySelectorAll('.run').forEach(b=>b.disabled=true)}
+function idle(){document.querySelectorAll('.run').forEach(b=>b.disabled=false);$('cRun').disabled=cSel.length<2;$('qRun').disabled=!qSel}
+function fail(m){if(/APIConnection|Connection error|timed out/i.test(m))m+=' (LLM gateway not reachable: turn off VPN.)';$('out').innerHTML=`<div class="err">${esc(m)}</div>`}
+async function call(path,body,view){busy();try{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);view(j)}catch(e){fail(e.message)}idle()}
+const val=id=>$(id).value.trim();
+$('mRun').onclick=()=>val('mQ')&&call('/api/ask',{question:val('mQ')},viewManager);
+$('dRun').onclick=()=>val('dQ')&&call('/api/discover',{question:val('dQ')},viewDiscovery);
+$('rRun').onclick=()=>val('rQ')&&call('/api/predict',{text:val('rQ')},viewReco);
+$('cRun').onclick=()=>cSel.length>1&&call('/api/compare',{ids:cSel.map(s=>s.id),question:val('cQ')},viewCompare);
+$('qRun').onclick=()=>qSel&&val('qQ')&&call('/api/qa',{id:qSel.id,question:val('qQ')},viewQA);
+[['mQ','mRun'],['dQ','dRun'],['rQ','rRun'],['cQ','cRun'],['qQ','qRun']].forEach(([i,b])=>$(i).onkeydown=e=>{if(e.key==='Enter')$(b).click()});
+document.querySelectorAll('.try').forEach(d=>{const items=d.textContent.split('|');d.innerHTML='<span class="muted" style="border:0;cursor:default">مثلاً:</span>'+items.map(t=>`<span>${esc(t)}</span>`).join('');
+  [...d.querySelectorAll('span')].slice(1).forEach(s=>s.onclick=()=>{$(d.dataset.for).value=s.textContent;$(d.dataset.for).focus()})});
 
-function mgrSide(intent,res){
-  if(!res)return'';const o=res.overview||{};
-  let h=`<div class="mrow" style="grid-template-columns:repeat(3,1fr);margin-top:0"><div class="m"><div class="v">${fa(o.n_comments)}</div><div class="l">reviews in category</div></div><div class="m"><div class="v">${o.recommended_pct}%</div><div class="l">recommended</div></div><div class="m"><div class="v">${o.mean_rate}</div><div class="l">mean rating</div></div></div>`;
-  if(intent==='complaints'||intent==='praises')h+=`<h3>${intent==='praises'?'Top praised aspects':'Top complaint aspects'} <span class="muted" style="text-transform:none">· base ${fa(res.base_comments_with_points)} reviews</span></h3>`+bars((res.aspects||[]).slice(0,8),'share_pct','label',intent==='praises'?'var(--green)':'var(--dk)');
-  else if(intent==='low_recommendation')h+=`<h3>Many reviews, low recommendation <span class="muted" style="text-transform:none">· category ${res.category_recommended_pct}%</span></h3><table class="fa"><tr><th>محصول</th><th class="c">نظر</th><th class="c">٪ پیشنهاد</th><th>شکایت اصلی</th></tr>`+(res.products||[]).slice(0,8).map(p=>`<tr><td>${esc(p.title)}</td><td class="c">${p.n_labelled}</td><td class="c">${p.recommended_pct}</td><td>${esc(p.top_complaint||'')}</td></tr>`).join('')+'</table>';
-  else if(intent==='brands'){h+=`<h3>Brands</h3>`+bars((res.brands||[]).slice(0,10),'recommended_pct','brand','var(--blue)');const t=res.test||{};if('p_value' in t)h+=`<p class="hint">Kruskal-Wallis on ratings: p = ${Number(t.p_value).toPrecision(2)} → ${t.significant?'brand differences are significant':'no significant difference'}</p>`}
-  else if(intent==='trend')h+=`<h3>Recommended share by year</h3>`+bars((res.years||[]).map(y=>({...y,yl:String(y.year)})),'recommended_pct','yl','var(--blue)');
-  (res.data_notes||[]).forEach(n=>h+=`<p class="hint fa" style="text-align:right">• ${esc(n)}</p>`);
-  return h}
+/* ---------- product pickers (comparison: 2-3 products, review QA: one) */
+function picker(input,hitsBox,path,onPick){let t;$(input).oninput=()=>{clearTimeout(t);const q=val(input);if(!q){$(hitsBox).innerHTML='';return}
+  t=setTimeout(async()=>{try{const hits=await (await fetch(API+path+'?q='+encodeURIComponent(q))).json();
+    $(hitsBox).innerHTML=hits.length?hits.map((h,i)=>`<span class="chip" data-i="${i}">${esc(h.title)} <small>· ${h.n_comments} نظر</small></span>`).join(''):'<span class="muted">پیدا نشد</span>';
+    [...$(hitsBox).querySelectorAll('.chip')].forEach(c=>c.onclick=()=>onPick(hits[+c.dataset.i]))}catch(e){}},300)}}
+function drawC(){$('cSel').innerHTML=cSel.map((s,i)=>`<span class="chip sel" data-i="${i}">✕ ${esc(s.title)}</span>`).join('');
+  [...$('cSel').children].forEach(c=>c.onclick=()=>{cSel.splice(+c.dataset.i,1);drawC()});$('cRun').disabled=cSel.length<2}
+function drawQ(){$('qSel').innerHTML=qSel?`<span class="chip sel">✕ ${esc(qSel.title)}</span>`:'';if(qSel)$('qSel').firstChild.onclick=()=>{qSel=null;drawQ()};$('qRun').disabled=!qSel}
+picker('cSearch','cHits','/api/search',h=>{if(cSel.length<3&&!cSel.some(s=>s.id===h.id)){cSel.push(h);drawC();$('cHits').innerHTML='';$('cSearch').value=''}});
+picker('qSearch','qHits','/api/qa_search',h=>{qSel=h;drawQ();$('qHits').innerHTML='';$('qSearch').value=''});
+drawC();drawQ();status();
 
-const INTENT={complaints:'complaints',praises:'praises',low_recommendation:'low recommendation',brands:'brand comparison',trend:'yearly trend',unsupported:'out of scope'};
-function head(kind,recorded){return recorded?`<span class="badge rc">RECORDED · ${esc(REC.recorded_at)}</span>`:`<span class="badge lv">LIVE</span>`}
-
-function showMgr(r,recorded){
-  const ro=r.routing||{};
-  $('out').innerHTML=`<div class="card">${head('m',recorded)}<b>Manager analytics</b> <span class="muted">· intent: ${INTENT[ro.intent]||ro.intent} · category: <span class="fa">${esc(ro.category||'–')}</span> · routed by ${ro.router==='rules'?'rules (no LLM)':'LLM'}</span>`+
-    metrics(r)+`<div class="grid g2"><div class="ans">${md(r.answer)}</div><div>${mgrSide(ro.intent,r.results)}</div></div></div>`}
-
-function showCmp(r,recorded){
-  const c=(r.checks||{}).citations||{citations:0,invalid:[]};
-  const extra=`<div class="m ok"><div class="v">${c.citations-c.invalid.length}/${c.citations}</div><div class="l">valid comment-ID citations</div></div>`;
-  const byP={};(r.evidence||[]).forEach(e=>(byP[e.product_id]=byP[e.product_id]||[]).push(e));
-  const ev=Object.values(byP).map(list=>`<div class="ph">${esc(list[0].title||('#'+list[0].product_id))}</div>`+list.map(e=>`<span class="id">#${e.comment_id}</span><span class="tx">${esc(e.text)}</span>`).join('')).join('');
-  $('out').innerHTML=`<div class="card">${head('c',recorded)}<b>Product comparison</b> <span class="muted">· evidence retrieval: ${esc(r.retriever||'Yalda')}</span>`+
-    metrics(r,extra)+`<div class="grid g2"><div class="ans">${md(r.answer)}</div><div><h3>Reviews shown to the model (evidence)</h3><div class="evi">${ev}</div></div></div></div>`}
-
-function busy(t){$('out').innerHTML=`<div class="card"><span class="spin"></span>${t}</div>`;$('mRun').disabled=$('cRun').disabled=true}
-function done(){$('mRun').disabled=false;$('cRun').disabled=sel.length<2}
-function fail(m){if(/APIConnection|Connection error|timed out/i.test(m))m+=' The LLM gateway is not reachable from this network (it needs an Iranian IP, so turn off any VPN).';$('out').innerHTML=`<div class="err">${esc(m)}</div>`}
-async function post(path,body){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);return j}
-
-async function runMgr(){const q=$('mQ').value.trim();if(!q)return;
-  if(live){busy('Routing → pandas on all reviews → gpt-4o-mini → number check…');try{showMgr(await post('/api/ask',{question:q}),false)}catch(e){fail('Live call failed: '+e.message+(REC.manager[q]?' — showing the recorded run instead.':''));if(REC.manager[q])setTimeout(()=>showMgr(REC.manager[q],true),1200)}done();return}
-  if(REC.manager[q])showMgr(REC.manager[q],true);else fail('The demo server is not running, so only the example questions are available (recorded run). Start it with start-demo.ps1.')}
-
-async function runCmp(){if(sel.length<2)return;const q=$('cQ').value.trim(),key=sel.map(s=>s.id).join(',')+'|'+q;
-  if(live){busy('Facts by pandas → Yalda evidence per product → gpt-4o-mini → citation and number checks…');try{showCmp(await post('/api/compare',{ids:sel.map(s=>s.id),question:q}),false)}catch(e){fail('Live call failed: '+e.message);if(REC.compare[key])setTimeout(()=>showCmp(REC.compare[key],true),1200)}done();return}
-  if(REC.compare[key])showCmp(REC.compare[key],true);else fail('The demo server is not running, so only the example pairs are available (recorded run). Start it with start-demo.ps1.')}
-
-function drawSel(){$('cSel').innerHTML=sel.map((s,i)=>`<span class="chip sel" data-i="${i}" title="remove">✕ ${esc(s.title)}</span>`).join('')||'<span class="hint">none yet</span>';
-  [...$('cSel').children].forEach(ch=>ch.dataset.i&&(ch.onclick=()=>{sel.splice(+ch.dataset.i,1);drawSel()}));$('cRun').disabled=sel.length<2}
-let tmr;$('cSearch').oninput=()=>{clearTimeout(tmr);const q=$('cSearch').value.trim();if(!q||!ready){$('cHits').innerHTML='';return}
-  tmr=setTimeout(async()=>{try{const hits=await (await fetch(API+'/api/search?q='+encodeURIComponent(q))).json();
-    $('cHits').innerHTML=hits.map((h,i)=>`<span class="chip" data-i="${i}">${esc(h.title)} <small>· ${h.n_comments} نظر</small></span>`).join('')||'<span class="hint">no match</span>';
-    [...$('cHits').children].forEach(ch=>ch.dataset.i&&(ch.onclick=()=>{const h=hits[+ch.dataset.i];if(sel.length<3&&!sel.some(s=>s.id===h.id)){sel.push({id:h.id,title:h.title});drawSel()}}))}catch(e){}},300)};
-
-$('mPreset').innerHTML='<option value="">(type your own)</option>'+MP.map(q=>`<option>${esc(q)}</option>`).join('');
-$('mPreset').onchange=()=>{if($('mPreset').value)$('mQ').value=$('mPreset').value};
-$('cPreset').innerHTML='<option value="">(choose products yourself)</option>'+CP.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
-$('cPreset').onchange=()=>{const p=CP[+$('cPreset').value];if(!p)return;sel=p.products.map(x=>({...x}));$('cQ').value=p.question;drawSel()};
-$('mRun').onclick=runMgr;$('cRun').onclick=runCmp;
-$('mQ').onkeydown=e=>{if(e.key==='Enter')runMgr()};
-$('mQ').value=MP[0]||'';$('mPreset').value=MP[0]||'';
-drawSel();status();
 </script>
 </body>
 </html>
