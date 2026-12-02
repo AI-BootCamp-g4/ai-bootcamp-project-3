@@ -124,3 +124,15 @@ Full tables, failure analysis and limitations are in each part's README and in
 
 `reports/presentation_dashboard.html` is a single offline page that walks
 through the project in 30 minutes (open it in any browser).
+
+Its last tab, **Live Demo**, runs product comparison and manager analytics
+live. Start the local server, then open http://127.0.0.1:8765:
+
+```bash
+python -m digikala_assistant.comparison_analytics.demo_server
+```
+
+It needs `.env`, the cleaned data and the Yalda model (see the comparison
+README). Without the server, the tab replays a recorded run of the example
+questions (`reports/demo_recorded.json`, made with `demo_record`), clearly
+labelled as recorded.
