@@ -1,16 +1,12 @@
-"""Local API behind the "Live Demo" tab of the presentation dashboard.
+"""Local API for a live demo of product comparison and manager analytics.
 
 Run from the repository root:
 
     python -m digikala_assistant.comparison_analytics.demo_server
 
-then open http://127.0.0.1:8765 (the dashboard, last tab). Each part runs its
-owner's real code and switches on only when its data is on this computer:
-
-* product comparison, manager analytics: cleaned data in data/clean
-  (python -m digikala_assistant.comparison_analytics.data_prep) and Yalda;
-* product discovery, review QA: data/shared (full vector DB) or data/sample;
-* recommendation status: the FaBERT weights (see demo_parts.py).
+then open http://127.0.0.1:8765. Needs the cleaned data in data/clean
+(python -m digikala_assistant.comparison_analytics.data_prep) and Yalda.
+The page itself is reports/live_demo.html (built outside this repository).
 
 Only 127.0.0.1 is served. The LLM key comes from .env as everywhere else.
 """
@@ -26,14 +22,12 @@ from urllib.parse import parse_qs, urlparse
 
 import numpy as np
 
-from . import demo_parts, llm_client
+from . import llm_client
 from .config import CLEAN_DIR, ROOT
 
 PORT = int(os.environ.get("DEMO_PORT", "8765"))
-DASHBOARD = ROOT / "reports" / "presentation_dashboard.html"
-OWNERS = {"compare": "Mahdi Tarrah", "manager": "Mahdi Tarrah",
-          "discovery": "Mohammad Mahdi Taghi pour", "qa": "Mohammad Mahdi Taghi pour",
-          "recommendation": "Shahab Alijani"}
+DASHBOARD = ROOT / "reports" / "live_demo.html"
+OWNERS = {"compare": "Mahdi Tarrah", "manager": "Mahdi Tarrah"}
 
 _lock = threading.Lock()   # one request at a time: shared caches and call log
 _state = {"parts": {}, "loading": True, "error": None, "gateway": None, "gateway_note": ""}
@@ -66,15 +60,6 @@ def _warm_up() -> None:
             retriever = "Yalda" if compare.default_retriever() else "keywords"
             parts["compare"] = f"{retriever} evidence"
             parts["manager"] = "all reviews, pandas"
-            _state["parts"] = dict(parts)
-        team = demo_parts.availability()
-        if team["discovery"]:
-            demo_parts.backend(); demo_parts._parser()
-            parts["discovery"] = parts["qa"] = team["discovery"]
-            _state["parts"] = dict(parts)
-        if team["recommendation"]:
-            demo_parts._classifier()
-            parts["recommendation"] = team["recommendation"]
     except Exception as exc:  # shown in the dashboard instead of failing silently
         _state["error"] = f"{type(exc).__name__}: {exc}"
     _state.update(parts=parts, loading=False)
@@ -130,14 +115,11 @@ def search_products(text: str) -> list[dict]:
             for pid, r in hits.iterrows()]
 
 
-GET_ROUTES = {"/api/search": ("compare", search_products), "/api/qa_search": ("qa", demo_parts.qa_search)}
+GET_ROUTES = {"/api/search": ("compare", search_products)}
 POST_ROUTES = {
     "/api/ask": ("manager", lambda b: run_manager(str(b.get("question", "")).strip())),
     "/api/compare": ("compare", lambda b: run_compare([int(i) for i in b.get("ids", [])][:3],
                                                        str(b.get("question", "")))),
-    "/api/discover": ("discovery", lambda b: demo_parts.discover(str(b.get("question", "")).strip())),
-    "/api/qa": ("qa", lambda b: demo_parts.answer_question(int(b["id"]), str(b.get("question", "")).strip())),
-    "/api/predict": ("recommendation", lambda b: demo_parts.predict(str(b.get("text", "")).strip())),
 }
 
 

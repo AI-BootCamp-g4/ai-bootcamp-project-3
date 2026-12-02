@@ -124,14 +124,3 @@ Full tables, failure analysis and limitations are in each part's README and in
 
 `reports/presentation_dashboard.html` is a single offline page that walks
 through the project in 30 minutes (open it in any browser).
-
-Its last tab, **Live Demo**, lets each owner run their part live (comparison,
-manager analytics, discovery, review QA, recommendation status). Start the
-local server, then open http://127.0.0.1:8765:
-
-```bash
-python -m digikala_assistant.comparison_analytics.demo_server
-```
-
-Each part switches on only when its data is on that computer (see
-`comparison_analytics/demo_parts.py`); the tab greys out the others.

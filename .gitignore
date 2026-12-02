@@ -242,3 +242,4 @@ data/shared/
 data/clean/
 models/
 cache/
+reports/live_demo.html
