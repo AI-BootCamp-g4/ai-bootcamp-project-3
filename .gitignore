@@ -237,3 +237,8 @@ data/shared/
 *.db
 *.pkl
 *.joblib
+
+# Live demo: local data copy, model and caches (never committed)
+data/clean/
+models/
+cache/

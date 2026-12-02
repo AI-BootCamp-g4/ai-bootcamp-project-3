@@ -75,6 +75,44 @@ tr.best td{background:#fff1f3;font-weight:650}
 .exr .exid{font-family:Consolas,monospace;font-size:12px;color:#ffb3bd}
 .exf{margin-top:8px;color:#b9c8dc;font-size:12.5px}
 .foot{color:var(--ink3);font-size:12px;text-align:center;margin-top:26px}
+/* live demo */
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;border-radius:20px;padding:3px 12px;border:1px solid var(--line);background:#fff}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--ink3)}
+.pill.live{color:#0f7a55;border-color:#b6e7d3;background:#ecfaf4} .pill.live i{background:var(--green);box-shadow:0 0 0 4px rgba(27,175,122,.18)}
+.pill.wait{color:#9a5b00;border-color:#fed7aa;background:#fff7ed} .pill.wait i{background:#f59e0b}
+.pill.off{color:#475569} .pill.off i{background:#a9b5c6}
+.ctl{display:grid;gap:8px}
+.ctl label{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.ctl select,.ctl input{width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid #cfd8e3;border-radius:10px;background:#fff;color:var(--ink)}
+.ctl input.fa,.ctl select.fa{text-align:right}
+.run{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#ef4056,#d22f45);border-radius:10px;padding:9px 16px;justify-self:start}
+.run:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;border-radius:10px;padding:4px 10px;background:var(--soft);color:var(--navy);border:1px solid #cfe0f5;cursor:pointer;max-width:100%;text-align:right}
+.chip.sel{background:#fff1f3;border-color:#ffc9d1;color:#9f1d31}
+.chip small{color:var(--ink3)}
+.hint{font-size:12px;color:var(--ink3)}
+.out{margin-top:14px}
+.mrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 12px}
+@media(max-width:900px){.mrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.m .v{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.m .l{font-size:11.5px;color:var(--ink2)}
+.m.ok .v{color:var(--green)}
+.ans{font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;direction:rtl;text-align:right;font-size:14.5px;line-height:1.95}
+.ans h1,.ans h2,.ans h3,.ans h4{font-size:15.5px;margin:12px 0 4px;color:var(--navy)}
+.ans ul,.ans ol{padding:0 20px 0 0;margin:4px 0}
+.ans p{margin:6px 0}
+.ans table{direction:rtl;margin:8px 0} .ans th{text-align:right}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;border-radius:8px;padding:2px 8px;margin-right:6px}
+.badge.lv{background:#ecfaf4;color:#0f7a55} .badge.rc{background:#fff7ed;color:#9a5b00}
+.evi{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;max-height:440px;overflow:auto}
+.evi .id{font-family:Consolas,monospace;font-size:12px;color:#c0263a;white-space:nowrap}
+.evi .tx{direction:rtl;text-align:right;font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif;border-bottom:1px solid var(--line);padding-bottom:4px}
+.evi .ph{grid-column:1/-1;font-weight:700;color:var(--navy);direction:rtl;text-align:right;margin-top:6px;font-family:"IRANSans","Vazirmatn",Tahoma,sans-serif}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cfd8e3;border-top-color:var(--dk);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:12px;padding:10px 14px;font-size:13.5px}
 </style>
 </head>
 <body>
@@ -354,16 +392,157 @@ tr.best td{background:#fff1f3;font-weight:650}
   </div>
 </section>
 
+<!-- 7 -->
+<section data-name="Live Demo" data-mn="live · parts 3–4">
+  <div class="title"><h2>Live Demo · Comparison &amp; Manager Analytics</h2><span class="who">Mahdi Tarrah</span><span id="pill" class="pill off"><i></i><span>checking server…</span></span></div>
+  <p class="lead">The real system answers here: pandas on all 6.16 M reviews for the numbers, Yalda for the evidence, gpt-4o-mini for the wording, and the same grounding checks as in the evaluation. Repeated questions come from the cache.</p>
+  <div class="grid g2">
+    <div class="card"><h3>Manager analytics</h3>
+      <div class="ctl">
+        <label for="mPreset">Example question</label>
+        <select id="mPreset" class="fa"></select>
+        <label for="mQ">Question (Persian)</label>
+        <input id="mQ" class="fa" dir="rtl" placeholder="مثلاً: مشتری‌ها از نوشت‌افزار بیشتر از چی ناراضی‌اند؟">
+        <button class="run" id="mRun">Analyse</button>
+      </div></div>
+    <div class="card"><h3>Product comparison</h3>
+      <div class="ctl">
+        <label for="cPreset">Example pair</label>
+        <select id="cPreset" class="fa"></select>
+        <label for="cSearch">Search products by title</label>
+        <input id="cSearch" class="fa" dir="rtl" placeholder="مثلاً: ضد آفتاب سینره">
+        <div class="chips fa" id="cHits"></div>
+        <div class="hint">Selected (2–3):</div>
+        <div class="chips fa" id="cSel"></div>
+        <label for="cQ">Question (optional)</label>
+        <input id="cQ" class="fa" dir="rtl" placeholder="مثلاً: کدوم برای پوست چرب بهتره؟">
+        <button class="run" id="cRun">Compare</button>
+      </div></div>
+  </div>
+  <div class="out" id="out"></div>
+</section>
+
 <div class="foot">QBC13 · Group 4 · Digikala data (RadeAI, pinned revision) · use ← → to move between sections</div>
 </main>
 <script>
 const secs=[...document.querySelectorAll('section')], nav=document.getElementById('nav');
-secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="nm">${i+1}. ${s.dataset.name}</span><span class="mn">${s.dataset.min} min</span><span class="bar"></span>`;b.onclick=()=>show(i);nav.appendChild(b)});
+secs.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="nm">${i+1}. ${s.dataset.name}</span><span class="mn">${s.dataset.mn||s.dataset.min+' min'}</span><span class="bar"></span>`;b.onclick=()=>show(i);nav.appendChild(b)});
 function show(i){secs.forEach((s,j)=>s.classList.toggle('on',j===i));[...nav.children].forEach((b,j)=>b.classList.toggle('on',j===i));window.scrollTo({top:0});try{localStorage.setItem('tab',i)}catch(e){}}
 let cur=0;try{cur=+localStorage.getItem('tab')||0}catch(e){}
 if(/^#\d+$/.test(location.hash))cur=+location.hash.slice(1)-1;
 show(Math.min(Math.max(cur,0),secs.length-1));
-document.addEventListener('keydown',e=>{const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowRight'&&i<secs.length-1)show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const i=secs.findIndex(s=>s.classList.contains('on'));if(e.key==='ArrowRight'&&i<secs.length-1)show(i+1);if(e.key==='ArrowLeft'&&i>0)show(i-1)});
+</script>
+<script>
+/* Live demo: talks to demo_server.py on this computer; without it, replays a
+   recorded run of the same system for the example questions. */
+const API='http://127.0.0.1:8765';
+const REC={"recorded_at": "", "manager_presets": [], "compare_presets": [], "manager": {}, "compare": {}};
+const MP=REC.manager_presets, CP=REC.compare_presets;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=n=>Number(n).toLocaleString('en-US');
+let live=false, ready=false, sel=[];
+
+function setPill(cls,txt){$('pill').className='pill '+cls;$('pill').lastElementChild.textContent=txt}
+async function status(){
+  try{const c=new AbortController();setTimeout(()=>c.abort(),1500);
+    const s=await (await fetch(API+'/api/status',{signal:c.signal})).json();live=true;ready=s.ready;
+    if(s.error)setPill('wait','Server error: '+s.error);
+    else if(!s.ready)setPill('wait','Live · loading data…');
+    else if(s.gateway===false)setPill('wait',s.gateway_note||'LLM gateway unreachable');
+    else setPill('live','Live · '+s.retriever+(s.device?(' on '+(s.device.startsWith('cuda')?'GPU':'CPU')):''));
+    var again=!s.ready||s.gateway===false;
+  }catch(e){live=false;ready=false;again=true;setPill('off','Offline · recorded run of this system')}
+  $('cSearch').disabled=!live; $('cSearch').placeholder=live?'مثلاً: ضد آفتاب سینره':'جست‌وجو فقط وقتی سرور روشن است';
+  if(again)setTimeout(status,live?3000:5000);
+}
+
+/* minimal markdown → HTML for the model's Persian answers */
+function md(s){
+  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
+  const L=String(s||'').split('\n');let h='',list=null,i=0;
+  const close=()=>{if(list){h+=`</${list}>`;list=null}};
+  while(i<L.length){const l=L[i].trim();
+    if(l.startsWith('|')){close();const rows=[];while(i<L.length&&L[i].trim().startsWith('|')){rows.push(L[i].trim());i++}
+      const cells=r=>r.replace(/^\||\|$/g,'').split('|').map(c=>c.trim());
+      const body=rows.filter(r=>!/^\|[\s:|-]+\|$/.test(r));
+      h+='<table>'+body.map((r,j)=>'<tr>'+cells(r).map(c=>j?`<td>${inl(c)}</td>`:`<th>${inl(c)}</th>`).join('')+'</tr>').join('')+'</table>';continue}
+    let m;
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){close();h+=`<h3>${inl(m[2])}</h3>`}
+    else if(m=l.match(/^(?:[-*•])\s+(.*)/)){if(list!=='ul'){close();h+='<ul>';list='ul'}h+=`<li>${inl(m[1])}</li>`}
+    else if(m=l.match(/^\d+[.)]\s+(.*)/)){if(list!=='ol'){close();h+='<ol>';list='ol'}h+=`<li>${inl(m[1])}</li>`}
+    else if(!l){close()}
+    else{close();h+=`<p>${inl(l)}</p>`}
+    i++}
+  close();return h}
+
+function metrics(r,extra){
+  const u=r.usage||{}, n=(r.checks||{}).numbers;
+  let h=`<div class="mrow"><div class="m"><div class="v">${(u.latency_s??0).toFixed(1)} s</div><div class="l">response time</div></div>`+
+    `<div class="m"><div class="v">${fa(u.tokens??0)}</div><div class="l">tokens${u.cached_calls?` · ${u.cached_calls} from cache`:''}</div></div>`+
+    `<div class="m"><div class="v">${u.llm_calls??0}</div><div class="l">LLM calls</div></div>`;
+  h+=n&&n.numbers?`<div class="m ok"><div class="v">${n.numbers-n.unsupported.length}/${n.numbers}</div><div class="l">numbers matching the data</div></div>`:'<div class="m"><div class="v">–</div><div class="l">numbers checked</div></div>';
+  h+=extra||'<div class="m"><div class="v">–</div><div class="l">&nbsp;</div></div>';
+  return h+'</div>'}
+
+function bars(rows,key,lab,color){const mx=Math.max(...rows.map(r=>+r[key]||0),1);
+  return '<div class="bars">'+rows.map(r=>`<div class="r" style="grid-template-columns:1fr 1.2fr 58px"><span class="fa" style="text-align:right">${esc(r[lab])}</span><div class="t"><i style="width:${(+r[key]/mx*100).toFixed(0)}%;background:${color}"></i></div><span class="n">${r[key]}%</span></div>`).join('')+'</div>'}
+
+function mgrSide(intent,res){
+  if(!res)return'';const o=res.overview||{};
+  let h=`<div class="mrow" style="grid-template-columns:repeat(3,1fr);margin-top:0"><div class="m"><div class="v">${fa(o.n_comments)}</div><div class="l">reviews in category</div></div><div class="m"><div class="v">${o.recommended_pct}%</div><div class="l">recommended</div></div><div class="m"><div class="v">${o.mean_rate}</div><div class="l">mean rating</div></div></div>`;
+  if(intent==='complaints'||intent==='praises')h+=`<h3>${intent==='praises'?'Top praised aspects':'Top complaint aspects'} <span class="muted" style="text-transform:none">· base ${fa(res.base_comments_with_points)} reviews</span></h3>`+bars((res.aspects||[]).slice(0,8),'share_pct','label',intent==='praises'?'var(--green)':'var(--dk)');
+  else if(intent==='low_recommendation')h+=`<h3>Many reviews, low recommendation <span class="muted" style="text-transform:none">· category ${res.category_recommended_pct}%</span></h3><table class="fa"><tr><th>محصول</th><th class="c">نظر</th><th class="c">٪ پیشنهاد</th><th>شکایت اصلی</th></tr>`+(res.products||[]).slice(0,8).map(p=>`<tr><td>${esc(p.title)}</td><td class="c">${p.n_labelled}</td><td class="c">${p.recommended_pct}</td><td>${esc(p.top_complaint||'')}</td></tr>`).join('')+'</table>';
+  else if(intent==='brands'){h+=`<h3>Brands</h3>`+bars((res.brands||[]).slice(0,10),'recommended_pct','brand','var(--blue)');const t=res.test||{};if('p_value' in t)h+=`<p class="hint">Kruskal-Wallis on ratings: p = ${Number(t.p_value).toPrecision(2)} → ${t.significant?'brand differences are significant':'no significant difference'}</p>`}
+  else if(intent==='trend')h+=`<h3>Recommended share by year</h3>`+bars((res.years||[]).map(y=>({...y,yl:String(y.year)})),'recommended_pct','yl','var(--blue)');
+  (res.data_notes||[]).forEach(n=>h+=`<p class="hint fa" style="text-align:right">• ${esc(n)}</p>`);
+  return h}
+
+const INTENT={complaints:'complaints',praises:'praises',low_recommendation:'low recommendation',brands:'brand comparison',trend:'yearly trend',unsupported:'out of scope'};
+function head(kind,recorded){return recorded?`<span class="badge rc">RECORDED · ${esc(REC.recorded_at)}</span>`:`<span class="badge lv">LIVE</span>`}
+
+function showMgr(r,recorded){
+  const ro=r.routing||{};
+  $('out').innerHTML=`<div class="card">${head('m',recorded)}<b>Manager analytics</b> <span class="muted">· intent: ${INTENT[ro.intent]||ro.intent} · category: <span class="fa">${esc(ro.category||'–')}</span> · routed by ${ro.router==='rules'?'rules (no LLM)':'LLM'}</span>`+
+    metrics(r)+`<div class="grid g2"><div class="ans">${md(r.answer)}</div><div>${mgrSide(ro.intent,r.results)}</div></div></div>`}
+
+function showCmp(r,recorded){
+  const c=(r.checks||{}).citations||{citations:0,invalid:[]};
+  const extra=`<div class="m ok"><div class="v">${c.citations-c.invalid.length}/${c.citations}</div><div class="l">valid comment-ID citations</div></div>`;
+  const byP={};(r.evidence||[]).forEach(e=>(byP[e.product_id]=byP[e.product_id]||[]).push(e));
+  const ev=Object.values(byP).map(list=>`<div class="ph">${esc(list[0].title||('#'+list[0].product_id))}</div>`+list.map(e=>`<span class="id">#${e.comment_id}</span><span class="tx">${esc(e.text)}</span>`).join('')).join('');
+  $('out').innerHTML=`<div class="card">${head('c',recorded)}<b>Product comparison</b> <span class="muted">· evidence retrieval: ${esc(r.retriever||'Yalda')}</span>`+
+    metrics(r,extra)+`<div class="grid g2"><div class="ans">${md(r.answer)}</div><div><h3>Reviews shown to the model (evidence)</h3><div class="evi">${ev}</div></div></div></div>`}
+
+function busy(t){$('out').innerHTML=`<div class="card"><span class="spin"></span>${t}</div>`;$('mRun').disabled=$('cRun').disabled=true}
+function done(){$('mRun').disabled=false;$('cRun').disabled=sel.length<2}
+function fail(m){if(/APIConnection|Connection error|timed out/i.test(m))m+=' The LLM gateway is not reachable from this network (it needs an Iranian IP, so turn off any VPN).';$('out').innerHTML=`<div class="err">${esc(m)}</div>`}
+async function post(path,body){const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);return j}
+
+async function runMgr(){const q=$('mQ').value.trim();if(!q)return;
+  if(live){busy('Routing → pandas on all reviews → gpt-4o-mini → number check…');try{showMgr(await post('/api/ask',{question:q}),false)}catch(e){fail('Live call failed: '+e.message+(REC.manager[q]?' — showing the recorded run instead.':''));if(REC.manager[q])setTimeout(()=>showMgr(REC.manager[q],true),1200)}done();return}
+  if(REC.manager[q])showMgr(REC.manager[q],true);else fail('The demo server is not running, so only the example questions are available (recorded run). Start it with start-demo.ps1.')}
+
+async function runCmp(){if(sel.length<2)return;const q=$('cQ').value.trim(),key=sel.map(s=>s.id).join(',')+'|'+q;
+  if(live){busy('Facts by pandas → Yalda evidence per product → gpt-4o-mini → citation and number checks…');try{showCmp(await post('/api/compare',{ids:sel.map(s=>s.id),question:q}),false)}catch(e){fail('Live call failed: '+e.message);if(REC.compare[key])setTimeout(()=>showCmp(REC.compare[key],true),1200)}done();return}
+  if(REC.compare[key])showCmp(REC.compare[key],true);else fail('The demo server is not running, so only the example pairs are available (recorded run). Start it with start-demo.ps1.')}
+
+function drawSel(){$('cSel').innerHTML=sel.map((s,i)=>`<span class="chip sel" data-i="${i}" title="remove">✕ ${esc(s.title)}</span>`).join('')||'<span class="hint">none yet</span>';
+  [...$('cSel').children].forEach(ch=>ch.dataset.i&&(ch.onclick=()=>{sel.splice(+ch.dataset.i,1);drawSel()}));$('cRun').disabled=sel.length<2}
+let tmr;$('cSearch').oninput=()=>{clearTimeout(tmr);const q=$('cSearch').value.trim();if(!q||!ready){$('cHits').innerHTML='';return}
+  tmr=setTimeout(async()=>{try{const hits=await (await fetch(API+'/api/search?q='+encodeURIComponent(q))).json();
+    $('cHits').innerHTML=hits.map((h,i)=>`<span class="chip" data-i="${i}">${esc(h.title)} <small>· ${h.n_comments} نظر</small></span>`).join('')||'<span class="hint">no match</span>';
+    [...$('cHits').children].forEach(ch=>ch.dataset.i&&(ch.onclick=()=>{const h=hits[+ch.dataset.i];if(sel.length<3&&!sel.some(s=>s.id===h.id)){sel.push({id:h.id,title:h.title});drawSel()}}))}catch(e){}},300)};
+
+$('mPreset').innerHTML='<option value="">(type your own)</option>'+MP.map(q=>`<option>${esc(q)}</option>`).join('');
+$('mPreset').onchange=()=>{if($('mPreset').value)$('mQ').value=$('mPreset').value};
+$('cPreset').innerHTML='<option value="">(choose products yourself)</option>'+CP.map((p,i)=>`<option value="${i}">${esc(p.label)}</option>`).join('');
+$('cPreset').onchange=()=>{const p=CP[+$('cPreset').value];if(!p)return;sel=p.products.map(x=>({...x}));$('cQ').value=p.question;drawSel()};
+$('mRun').onclick=runMgr;$('cRun').onclick=runCmp;
+$('mQ').onkeydown=e=>{if(e.key==='Enter')runMgr()};
+$('mQ').value=MP[0]||'';$('mPreset').value=MP[0]||'';
+drawSel();status();
 </script>
 </body>
 </html>

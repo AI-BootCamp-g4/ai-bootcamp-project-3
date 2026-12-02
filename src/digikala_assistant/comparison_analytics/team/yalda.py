@@ -7,8 +7,9 @@ questions, no prompt for documents).
 The comparison only needs the reviews of the two or three products being
 compared (at most ~230 each), so instead of loading the full multi-GB index
 we embed those reviews on the fly with the same model and the same prompts,
-then rank them by cosine similarity to the question. Embeddings are cached
-per product, so a second question about the same product is instant.
+then rank them by cosine similarity to the question. The INT8 vectors are
+cached per product in memory and on disk (cache/yalda/), so a second question
+about the same product is instant, even on a computer without a GPU.
 
 Model: models/Yalda-Embedding if present, else env YALDA_MODEL_DIR, else
 downloaded from Hugging Face (Yaldat/Yalda-Embedding) on first use.
@@ -75,10 +76,21 @@ def product_index(product_id: int) -> tuple[np.ndarray, np.ndarray]:
     df = df[(df["product_id"] == product_id) & (df["body"].str.len() >= 15)]
     if df.empty:
         return np.array([], dtype=np.int64), np.zeros((0, 1), dtype=np.float32)
+    ids = df["comment_id"].to_numpy(np.int64)
+    disk = ROOT / "cache" / "yalda" / f"{int(product_id)}.npz"
+    if disk.exists():  # INT8 vectors saved by an earlier run (same comments)
+        with np.load(disk) as saved:
+            if np.array_equal(saved["ids"], ids):
+                return ids, saved["q"].astype(np.float32) * saved["scales"]
     texts = [_doc_text(r) for r in df.itertuples()]
     vecs = model().encode(texts, prompt_name="document", batch_size=BATCH,
                           normalize_embeddings=False, convert_to_numpy=True, show_progress_bar=False)
-    return df["comment_id"].to_numpy(np.int64), _int8_roundtrip(_truncate_normalise(vecs))
+    vecs = _truncate_normalise(vecs)
+    scales = np.abs(vecs).max(axis=1, keepdims=True).clip(min=1e-12) / 127.0
+    q = np.clip(np.round(vecs / scales), -127, 127).astype(np.int8)
+    disk.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(disk, ids=ids, q=q, scales=scales.astype(np.float32))
+    return ids, q.astype(np.float32) * scales
 
 
 @lru_cache(maxsize=256)
