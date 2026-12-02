@@ -49,7 +49,7 @@ def _check_gateway() -> None:
         llm_client.client().with_options(timeout=6, max_retries=0).models.list()
         _state.update(gateway=True, gateway_note="")
     except (openai.APIConnectionError, openai.APITimeoutError):
-        _state.update(gateway=False, gateway_note="LLM gateway unreachable: turn off VPN (Iranian IP needed)")
+        _state.update(gateway=False, gateway_note="LLM gateway unreachable: check the internet (Iranian IP needed) or the gateway is down")
     except openai.APIStatusError:  # reachable; the endpoint itself may not exist
         _state.update(gateway=True, gateway_note="")
     except Exception as exc:       # e.g. missing API key

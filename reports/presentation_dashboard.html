@@ -534,7 +534,7 @@ function viewReco(r){const [fa,col]=RL[r.label]||[r.label,'var(--blue)'];
 /* ---------- calls */
 function busy(){card('<span class="spin"></span>Running…');document.querySelectorAll('.run').forEach(b=>b.disabled=true)}
 function idle(){document.querySelectorAll('.run').forEach(b=>b.disabled=false);$('cRun').disabled=cSel.length<2;$('qRun').disabled=!qSel}
-function fail(m){if(/APIConnection|Connection error|timed out/i.test(m))m+=' (LLM gateway not reachable: turn off VPN.)';$('out').innerHTML=`<div class="err">${esc(m)}</div>`}
+function fail(m){if(/APIConnection|Connection error|timed out/i.test(m))m+=' (LLM gateway not reachable: check the internet; it needs an Iranian IP.)';$('out').innerHTML=`<div class="err">${esc(m)}</div>`}
 async function call(path,body,view){busy();try{const r=await fetch(API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||r.status);view(j)}catch(e){fail(e.message)}idle()}
 const val=id=>$(id).value.trim();
 $('mRun').onclick=()=>val('mQ')&&call('/api/ask',{question:val('mQ')},viewManager);

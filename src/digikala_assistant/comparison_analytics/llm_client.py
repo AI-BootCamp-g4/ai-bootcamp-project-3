@@ -15,7 +15,7 @@ import sqlite3
 import time
 from pathlib import Path
 
-from openai import OpenAI
+from openai import DefaultHttpxClient, OpenAI
 
 from .config import API_BASE_URL, ROOT, env
 
@@ -38,7 +38,10 @@ _client: OpenAI | None = None
 def client() -> OpenAI:
     global _client
     if _client is None:
-        _client = OpenAI(base_url=BASE_URL, api_key=_api_key(), timeout=120, max_retries=2)
+        # trust_env=False: never route gateway calls through a VPN/system proxy.
+        # The gateway only answers Iranian IPs, so a proxy can only break it.
+        _client = OpenAI(base_url=BASE_URL, api_key=_api_key(), timeout=120, max_retries=2,
+                         http_client=DefaultHttpxClient(trust_env=False))
     return _client
 
 
